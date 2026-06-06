@@ -1,0 +1,1440 @@
+.svg-animations-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: transparent;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.svg-animations-section .section-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  max-width: 700px;
+}
+
+.svg-animations-section .section-title {
+  font-size: 1.5rem;
+  letter-spacing: 0.25em;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.svg-animations-section .section-subtitle {
+  font-size: 0.8rem;
+  color: #8c92a0;
+  line-height: 1.4;
+}
+
+.svg-animations-section .animations-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 110px);
+  justify-content: center;
+  gap: 1rem;
+  width: auto;
+  max-width: 100%;
+}
+
+@media (max-width: 1200px) {
+  .svg-animations-section .animations-grid {
+    grid-template-columns: repeat(6, 110px);
+  }
+}
+
+@media (max-width: 900px) {
+  .svg-animations-section .animations-grid {
+    grid-template-columns: repeat(5, 110px);
+  }
+}
+
+.svg-animations-section .animation-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s ease, background 0.3s ease;
+  width: 110px;
+  height: 110px;
+  box-sizing: border-box;
+}
+
+.svg-animations-section .animation-card:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.svg-animations-section .animation-container-wrapper {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.svg-animations-section .svg-animation-holder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.svg-animations-section .svg-animation-holder svg {
+  width: 100%;
+  height: 100%;
+  max-width: 80px;
+  max-height: 80px;
+  display: block;
+}
+
+.svg-animations-section .animation-card-label {
+  margin-top: 0.25rem;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #555c6b;
+  font-weight: 600;
+  transition: color 0.3s ease;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  width: 100%;
+  display: block;
+}
+
+.svg-animations-section .animation-card:hover .animation-card-label {
+  color: #a0a8b9;
+}
+
+@media (max-width: 768px) {
+  .svg-animations-section {
+    padding: 1.5rem 1rem 1rem 1rem;
+  }
+  .svg-animations-section .section-header {
+    margin-bottom: 1rem;
+  }
+  .svg-animations-section .section-title {
+    font-size: 1.2rem;
+  }
+  .svg-animations-section .section-subtitle {
+    font-size: 0.75rem;
+  }
+  .svg-animations-section .animations-grid {
+    grid-template-columns: repeat(4, 70px);
+    gap: 0.6rem;
+  }
+  .svg-animations-section .animation-card {
+    width: 70px;
+    height: 70px;
+    padding: 0.25rem;
+    border-radius: 8px;
+  }
+  .svg-animations-section .animation-container-wrapper {
+    width: 50px;
+    height: 50px;
+  }
+  .svg-animations-section .svg-animation-holder svg {
+    max-width: 50px;
+    max-height: 50px;
+  }
+  .svg-animations-section .animation-card-label {
+    display: none;
+  }
+}
+
+
+.svg-animations-section /* Styles from svg 3 pack 2.html */
+/* =========================================
+           ANIMATION 1: THE LIQUID PLASMA (Gooey Effect)
+           ========================================= */
+        .plasma-group {
+  /* This filter targets the group and merges the circles together like liquid */
+            filter: url(#gooey);
+}
+
+.svg-animations-section .plasma-blob {
+  fill: #ff2a5f;
+            transform-origin: center;
+}
+
+.svg-animations-section .blob-center {
+  animation: pulse-blob 4s ease-in-out infinite alternate;
+}
+
+.svg-animations-section .blob-orbit-1 {
+  animation: orbit-clock 4s linear infinite;
+}
+
+.svg-animations-section .blob-orbit-2 {
+  animation: orbit-counter 6s linear infinite;
+}
+
+@keyframes pulse-blob {
+            0% { transform: scale(0.8); }
+            100% { transform: scale(1.3); }
+        }
+        @keyframes orbit-clock {
+            0% { transform: rotate(0deg) translateX(40px) scale(1); }
+            50% { transform: rotate(180deg) translateX(55px) scale(1.2); }
+            100% { transform: rotate(360deg) translateX(40px) scale(1); }
+        }
+        @keyframes orbit-counter {
+            0% { transform: rotate(360deg) translateY(40px) scale(1.2); }
+            50% { transform: rotate(180deg) translateY(60px) scale(0.8); }
+            100% { transform: rotate(0deg) translateY(40px) scale(1.2); }
+        }
+
+
+        /* =========================================
+           ANIMATION 2: THE BREATHING LOTUS
+           ========================================= */
+        .lotus-group {
+  transform-origin: center;
+            animation: slow-spin 20s linear infinite;
+}
+
+.svg-animations-section .petal {
+  fill: none;
+            stroke: #ffd700;
+            stroke-width: 1.5;
+            transform-origin: center;
+            mix-blend-mode: screen;
+            opacity: 0.8;
+            /* The scale animation creates the "breathing" depth effect */
+            animation: breathe-petal 4s ease-in-out infinite alternate;
+}
+
+.svg-animations-section /* Delay the breathing of inner petals to create a wave effect */
+        .petal:nth-child(even) {
+  animation-delay: -2s;
+            stroke: #ff5e00;
+}
+
+@keyframes slow-spin {
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes breathe-petal {
+            0% { transform: scale(0.4); stroke-width: 0.5; opacity: 0.3; }
+            100% { transform: scale(1.1); stroke-width: 2; opacity: 1; }
+        }
+
+
+        /* =========================================
+           ANIMATION 3: THE HYPNOTIC VORTEX
+           ========================================= */
+        .vortex-ring {
+  fill: none;
+            stroke: #00ffcc;
+            stroke-width: 4;
+            stroke-linecap: round;
+            transform-origin: center;
+}
+
+.svg-animations-section /* 
+           Using math to create an optical illusion. 
+           Alternating spin directions and dash gaps makes a 2D flat image look like a 3D tunnel.
+        */
+        .v-ring-1 {
+  stroke-dasharray: 10 20; animation: spin 8s linear infinite;
+}
+
+.svg-animations-section .v-ring-2 {
+  stroke-dasharray: 15 25; animation: spin-rev 6s linear infinite; stroke: #00ccff;
+}
+
+.svg-animations-section .v-ring-3 {
+  stroke-dasharray: 20 30; animation: spin 4s linear infinite;
+}
+
+.svg-animations-section .v-ring-4 {
+  stroke-dasharray: 25 35; animation: spin-rev 3s linear infinite; stroke: #00ccff;
+}
+
+.svg-animations-section .v-ring-5 {
+  stroke-dasharray: 30 40; animation: spin 2s linear infinite;
+}
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes spin-rev { 100% { transform: rotate(-360deg); } }
+/* Styles from svg 3 pack.html */
+/* =========================================
+           ANIMATION 1: THE QUANTUM ORB
+           ========================================= */
+        .orb-ring {
+  fill: none;
+            stroke-width: 2;
+            transform-origin: center;
+            mix-blend-mode: screen;
+}
+
+.svg-animations-section .ring-1 {
+  stroke: #00f0ff;
+            animation: spinX 6s linear infinite;
+}
+
+.svg-animations-section .ring-2 {
+  stroke: #ff0055;
+            animation: spinY 8s linear infinite;
+}
+
+.svg-animations-section .ring-3 {
+  stroke: #7000ff;
+            animation: spinZ 10s linear infinite;
+}
+
+@keyframes spinX { 100% { transform: rotateX(360deg) rotateY(45deg); } }
+        @keyframes spinY { 100% { transform: rotateY(360deg) rotateZ(45deg); } }
+        @keyframes spinZ { 100% { transform: rotateZ(360deg) rotateX(45deg); } }
+
+        /* =========================================
+           ANIMATION 2: THE LIQUID OCEAN
+           ========================================= */
+        .wave-mask {
+  border-radius: 50%; /* Masks the waves into a perfect circle */
+}
+
+.svg-animations-section .wave {
+  fill: none;
+            stroke-width: 0;
+}
+
+.svg-animations-section .wave-bg {
+  fill: rgba(0, 240, 255, 0.2); animation: flow 4s linear infinite;
+}
+
+.svg-animations-section .wave-mid {
+  fill: rgba(0, 240, 255, 0.5); animation: flow 6s linear infinite reverse;
+}
+
+.svg-animations-section .wave-fg {
+  fill: rgba(0, 240, 255, 0.9); animation: flow 5s linear infinite;
+}
+
+@keyframes flow {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100px); /* Matches exactly half the SVG width for seamless loop */ }
+        }
+
+        /* =========================================
+           ANIMATION 3: THE INFINITE DRAW
+           ========================================= */
+        .draw-path {
+  fill: none;
+            stroke: #ffffff;
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            /* The length of the entire path shape */
+            stroke-dasharray: 600; 
+            /* Push the dash completely off the shape to start */
+            stroke-dashoffset: 600; 
+            animation: dashDraw 4s ease-in-out infinite alternate;
+            filter: drop-shadow(0 0 8px rgba(255,255,255,0.5));
+}
+
+@keyframes dashDraw {
+            0% { stroke-dashoffset: 600; }
+            100% { stroke-dashoffset: 0; }
+        }
+/* Styles from svg pack coffee.html */
+/* =========================================
+           ANIMATION 1: THE ARTISAN STEAM (Polished)
+           ========================================= */
+        .cup-outline {
+  fill: none;
+            stroke: #2a201c; /* Darker, subtler cup */
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+}
+
+.svg-animations-section .steam {
+  fill: none;
+            stroke: url(#steam-grad); /* Added gradient for depth */
+            stroke-linecap: round;
+            filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.3));
+            stroke-dasharray: 40 20 15 30;
+}
+
+.svg-animations-section .steam-1 {
+  stroke-width: 3;
+            animation: steam-rise 3.5s linear infinite, steam-sway 4s ease-in-out infinite alternate;
+}
+
+.svg-animations-section .steam-2 {
+  stroke-width: 2;
+            opacity: 0.7;
+            animation: steam-rise 2.8s linear infinite 0.5s, steam-sway-rev 3s ease-in-out infinite alternate;
+}
+
+.svg-animations-section .steam-3 {
+  stroke-width: 1.5;
+            opacity: 0.5;
+            animation: steam-rise 4s linear infinite 1s, steam-sway 5s ease-in-out infinite alternate;
+}
+
+@keyframes steam-rise {
+            0% { stroke-dashoffset: 100; opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { stroke-dashoffset: -50; opacity: 0; } /* Moves further up */
+        }
+        @keyframes steam-sway {
+            0% { transform: translateX(-6px); }
+            100% { transform: translateX(6px); }
+        }
+        @keyframes steam-sway-rev {
+            0% { transform: translateX(6px); }
+            100% { transform: translateX(-6px); }
+        }
+
+        /* =========================================
+           ANIMATION 2: THE NITRO CASCADE (Upgraded Physics)
+           ========================================= */
+        .glass-outline {
+  fill: none;
+            stroke: #332722;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+}
+
+.svg-animations-section .nitro-liquid {
+  fill: #1a0e08; /* Much darker stout/coffee body */
+}
+
+.svg-animations-section .nitro-foam {
+  fill: #e6d3ba; /* Creamy beige */
+            /* Animates the foam head expanding downwards slightly as it settles */
+            animation: foam-settle 4s ease-in-out infinite alternate;
+}
+
+.svg-animations-section /* The true Nitro effect: Bubbles cascading DOWN the sides */
+        .cascade-group {
+  opacity: 0.6;
+}
+
+.svg-animations-section .cascade-bubble {
+  fill: #d4af37; 
+            animation: cascade-down 2s linear infinite;
+}
+
+.svg-animations-section .cb-1 {
+  animation-duration: 2.2s; animation-delay: 0.1s;
+}
+
+.svg-animations-section .cb-2 {
+  animation-duration: 1.8s; animation-delay: 0.5s;
+}
+
+.svg-animations-section .cb-3 {
+  animation-duration: 2.5s; animation-delay: 0.3s;
+}
+
+.svg-animations-section .cb-4 {
+  animation-duration: 1.9s; animation-delay: 0.8s;
+}
+
+.svg-animations-section .cb-5 {
+  animation-duration: 2.1s; animation-delay: 0.4s;
+}
+
+.svg-animations-section .cb-6 {
+  animation-duration: 1.7s; animation-delay: 0.9s;
+}
+
+@keyframes foam-settle {
+            0%, 20% { transform: translateY(0); }
+            100% { transform: translateY(5px); } /* Foam compresses the liquid slightly */
+        }
+        @keyframes cascade-down {
+            0% { transform: translateY(40px) scale(0.5); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; transform: translateY(140px) scale(1); }
+            100% { transform: translateY(160px) scale(0.5); opacity: 0; }
+        }
+
+        /* =========================================
+           ANIMATION 3: BOTTOMLESS EXTRACTION (Syrupy Liquid Physics)
+           ========================================= */
+        .portafilter {
+  fill: none;
+            stroke: #332722;
+            stroke-width: 6;
+            stroke-linecap: round;
+}
+
+.svg-animations-section /* The Gooey group makes overlapping shapes melt together */
+        .syrup-group {
+  filter: url(#gooey-liquid);
+            fill: #733c16; /* Rich crema/espresso brown */
+}
+
+.svg-animations-section .extract-base {
+  /* The flat bottom of the filter where liquid gathers */
+            animation: pulse-base 3s ease-in-out infinite alternate;
+}
+
+.svg-animations-section .stream-left {
+  transform-origin: top center;
+            animation: pull-left 3s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+.svg-animations-section .stream-right {
+  transform-origin: top center;
+            animation: pull-right 3s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+.svg-animations-section .stream-center {
+  transform-origin: top center;
+            animation: pull-center 3s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+@keyframes pulse-base {
+            0% { transform: scaleY(1); }
+            100% { transform: scaleY(1.5); }
+        }
+
+        /* The outside streams stretch down, then snap into the center */
+        @keyframes pull-left {
+            0%, 10% { transform: translate(0, 0) scaleY(0.2); }
+            50% { transform: translate(15px, 0) scaleY(1.2); } /* Moves right, stretches */
+            100% { transform: translate(35px, 0) scaleY(2); } /* Merges with center */
+        }
+
+        @keyframes pull-right {
+            0%, 10% { transform: translate(0, 0) scaleY(0.2); }
+            50% { transform: translate(-15px, 0) scaleY(1.2); } /* Moves left, stretches */
+            100% { transform: translate(-35px, 0) scaleY(2); } /* Merges with center */
+        }
+
+        /* Center stream drops straight down to anchor the merge */
+        @keyframes pull-center {
+            0%, 20% { transform: scaleY(0.1); }
+            100% { transform: scaleY(2.5); }
+        }
+/* Styles from svg pack cybersecurity.html */
+/* =========================================
+           ANIMATION 1: BIOMETRIC IRIS SCAN
+           ========================================= */
+        .iris-ring {
+  fill: none;
+            stroke-width: 1.5;
+            transform-origin: center;
+}
+
+.svg-animations-section .ring-outer {
+  stroke: #0fe0ff; /* Electric Cyan */
+            stroke-dasharray: 4 12 20 12;
+            animation: spin-tech 10s linear infinite;
+}
+
+.svg-animations-section .ring-inner {
+  stroke: #00ff66;
+            stroke-dasharray: 40 5 10 5;
+            animation: spin-tech-rev 8s linear infinite;
+}
+
+.svg-animations-section .pupil {
+  fill: #00ff66;
+            opacity: 0.1;
+            animation: pulse-pupil 3s ease-in-out infinite alternate;
+}
+
+.svg-animations-section .scan-line {
+  stroke: #0fe0ff;
+            stroke-width: 2;
+            filter: drop-shadow(0 0 5px #0fe0ff);
+            animation: scan-vertical 3s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+.svg-animations-section .scan-gradient {
+  fill: url(#scan-fade);
+            animation: scan-vertical 3s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+@keyframes spin-tech { 100% { transform: rotate(360deg); } }
+        @keyframes spin-tech-rev { 100% { transform: rotate(-360deg); } }
+        
+        @keyframes pulse-pupil {
+            0% { transform: scale(0.8); opacity: 0.1; }
+            100% { transform: scale(1.1); opacity: 0.3; }
+        }
+        
+        @keyframes scan-vertical {
+            0% { transform: translateY(-80px); }
+            100% { transform: translateY(80px); }
+        }
+
+        /* =========================================
+           ANIMATION 2: THE ENCRYPTED NODE
+           ========================================= */
+        .hex-base {
+  fill: none;
+            stroke: #122220; 
+            stroke-width: 2;
+            stroke-linejoin: round;
+}
+
+.svg-animations-section .data-link {
+  fill: none;
+            stroke: #00ff66;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-dasharray: 15 150; 
+            stroke-dashoffset: 150;
+}
+
+.svg-animations-section .link-1 {
+  animation: route-data 2s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+}
+
+.svg-animations-section .link-2 {
+  animation: route-data 2s cubic-bezier(0.7, 0, 0.3, 1) infinite 0.4s;
+}
+
+.svg-animations-section .link-3 {
+  animation: route-data 2s cubic-bezier(0.7, 0, 0.3, 1) infinite 0.8s;
+}
+
+.svg-animations-section .link-4 {
+  animation: route-data 2s cubic-bezier(0.7, 0, 0.3, 1) infinite 1.2s;
+}
+
+.svg-animations-section .node-core {
+  fill: #0fe0ff;
+            filter: drop-shadow(0 0 8px #0fe0ff);
+            animation: pulse-core 2s infinite;
+}
+
+.svg-animations-section .node-edge {
+  fill: #040608;
+            stroke: #00ff66;
+            stroke-width: 2;
+}
+
+@keyframes route-data {
+            0% { stroke-dashoffset: 150; }
+            100% { stroke-dashoffset: -15; }
+        }
+        
+        @keyframes pulse-core {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.3); opacity: 1; }
+        }
+
+        /* =========================================
+           ANIMATION 3: THE ACTIVE FIREWALL (Redesigned)
+           ========================================= */
+        .hex-core {
+  fill: #081110;
+            stroke: #0fe0ff;
+            stroke-width: 2;
+            stroke-linejoin: round;
+            transform-origin: center;
+            animation: spin-tech 15s linear infinite; /* Very slow ambient rotation */
+}
+
+.svg-animations-section /* The protective energy barrier */
+        .fw-ring {
+  fill: none;
+            stroke: #00ff66;
+            stroke-width: 2;
+            stroke-dasharray: 40 10 10 10;
+            transform-origin: center;
+            animation: spin-tech-rev 6s linear infinite;
+}
+
+.svg-animations-section /* The flash that occurs exactly when a threat is blocked */
+        .fw-flare {
+  fill: none;
+            stroke: #ffffff;
+            transform-origin: center;
+            opacity: 0;
+            filter: drop-shadow(0 0 10px #0fe0ff);
+            animation: flare-flash 4s infinite;
+}
+
+.svg-animations-section /* Malicious Data Packets */
+        .threat {
+  stroke: #ff0055;
+            stroke-width: 3;
+            stroke-linecap: round;
+            filter: drop-shadow(0 0 6px #ff0055);
+}
+
+.svg-animations-section .threat-1 {
+  animation: attack-1 4s infinite;
+}
+
+.svg-animations-section .threat-2 {
+  animation: attack-2 4s infinite;
+}
+
+/* Attack from Top-Left */
+        @keyframes attack-1 {
+            0% { transform: translate(-60px, -60px); opacity: 0; }
+            15% { opacity: 1; }
+            37% { transform: translate(0, 0); opacity: 1; } /* Hits the barrier */
+            38%, 100% { transform: translate(0, 0); opacity: 0; } /* Dissolves */
+        }
+
+        /* Attack from Bottom-Right */
+        @keyframes attack-2 {
+            0%, 50% { transform: translate(60px, 60px); opacity: 0; }
+            65% { opacity: 1; }
+            87% { transform: translate(0, 0); opacity: 1; } /* Hits the barrier */
+            88%, 100% { transform: translate(0, 0); opacity: 0; } /* Dissolves */
+        }
+
+        /* The Barrier flashing, synced perfectly to the exact millisecond of impact */
+        @keyframes flare-flash {
+            0%, 36% { opacity: 0; transform: scale(1); stroke-width: 2; }
+            37% { opacity: 1; transform: scale(1.05); stroke-width: 6; } /* Threat 1 Blocked */
+            45% { opacity: 0; transform: scale(1); stroke-width: 2; }
+            
+            50%, 86% { opacity: 0; transform: scale(1); stroke-width: 2; }
+            87% { opacity: 1; transform: scale(1.05); stroke-width: 6; } /* Threat 2 Blocked */
+            95% { opacity: 0; transform: scale(1); stroke-width: 2; }
+            100% { opacity: 0; }
+        }
+/* Styles from svg pack ev tech.html */
+/* =========================================
+           ANIMATION 1: AUTONOMOUS LiDAR (Sensors)
+           ========================================= */
+        .car-chassis {
+  fill: #1f2229;
+            stroke: #333845;
+            stroke-width: 2;
+            stroke-linejoin: round;
+}
+
+.svg-animations-section .lidar-ring {
+  fill: none;
+            stroke: #00e5ff;
+            stroke-width: 1.5;
+            transform-origin: center;
+            opacity: 0;
+            animation: radar-ping 3s ease-out infinite;
+}
+
+.svg-animations-section .lr-2 {
+  animation-delay: 1s;
+}
+
+.svg-animations-section .lr-3 {
+  animation-delay: 2s;
+}
+
+.svg-animations-section /* The object detected by the car */
+        .hazard-blip {
+  fill: #e6ff00;
+            opacity: 0;
+            filter: drop-shadow(0 0 6px rgba(230, 255, 0, 0.8));
+            /* Timed to flash exactly when the first radar ring hits it */
+            animation: blip-flash 3s infinite 0.7s;
+}
+
+.svg-animations-section .sensor-cone {
+  fill: url(#radar-grad);
+            transform-origin: center;
+            animation: sweep-cone 4s linear infinite;
+}
+
+@keyframes radar-ping {
+            0% { transform: scale(0.2); opacity: 0.8; stroke-width: 3; }
+            100% { transform: scale(1.8); opacity: 0; stroke-width: 0.5; }
+        }
+
+        @keyframes blip-flash {
+            0%, 80%, 100% { opacity: 0; transform: scale(0.5); }
+            5% { opacity: 1; transform: scale(1.5); }
+            15% { opacity: 0.5; transform: scale(1); }
+        }
+
+        @keyframes sweep-cone {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* =========================================
+           ANIMATION 2: REGENERATIVE BRAKING (Power Flow)
+           ========================================= */
+        .powertrain-bg {
+  fill: none;
+            stroke: #252830;
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+}
+
+.svg-animations-section .energy-flow {
+  fill: none;
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 20 60; 
+            /* The animation will reverse direction and change color */
+            animation: regen-cycle 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.svg-animations-section .motor, .svg-animations-section .battery {
+  fill: #1f2229;
+            stroke: #333845;
+            stroke-width: 2;
+}
+
+.svg-animations-section .motor-rotor {
+  transform-origin: 160px 100px;
+            animation: spin-motor 6s ease-in-out infinite;
+}
+
+.svg-animations-section /* The battery cells filling up during regen */
+        .charge-level {
+  fill: #e6ff00;
+            transform-origin: left;
+            animation: battery-charge 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes regen-cycle {
+            /* Acceleration: Flows from Battery to Motor (Cyan) */
+            0% { stroke-dashoffset: 0; stroke: #00e5ff; filter: drop-shadow(0 0 5px #00e5ff); }
+            45% { stroke-dashoffset: -160; stroke: #00e5ff; filter: drop-shadow(0 0 5px #00e5ff); }
+            
+            /* Coasting / Switching */
+            45.1%, 50% { stroke: transparent; filter: none; }
+            
+            /* Braking: Flows from Motor back to Battery (Yellow/Green) */
+            50.1% { stroke-dashoffset: -160; stroke: #e6ff00; filter: drop-shadow(0 0 5px #e6ff00); }
+            95% { stroke-dashoffset: 0; stroke: #e6ff00; filter: drop-shadow(0 0 5px #e6ff00); }
+            
+            100% { stroke-dashoffset: 0; stroke: transparent; }
+        }
+
+        @keyframes spin-motor {
+            /* Spins fast forward during acceleration */
+            0% { transform: rotate(0deg); }
+            45% { transform: rotate(1080deg); } 
+            50% { transform: rotate(1080deg); }
+            /* Spins slower reverse during regen braking */
+            95% { transform: rotate(720deg); } 
+            100% { transform: rotate(720deg); }
+        }
+
+        @keyframes battery-charge {
+            0%, 45% { transform: scaleX(0.3); fill: #00e5ff; } /* Drained */
+            50.1%, 95% { transform: scaleX(1); fill: #e6ff00; } /* Recharged */
+            100% { transform: scaleX(1); }
+        }
+
+        /* =========================================
+           ANIMATION 3: WIND TUNNEL (Aerodynamics)
+           ========================================= */
+        .car-profile {
+  fill: none;
+            stroke: #00e5ff;
+            stroke-width: 2;
+            stroke-linejoin: round;
+            opacity: 0.8;
+            filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.4));
+}
+
+.svg-animations-section .wind-line {
+  fill: none;
+            stroke: #ffffff;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            opacity: 0.6;
+            stroke-dasharray: 40 400; /* Short wind streak, long gap */
+            stroke-dashoffset: 440;
+}
+
+.svg-animations-section /* Delay the wind streams to create a continuous tunnel effect */
+        .wind-1 {
+  animation: flow-over 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.svg-animations-section .wind-2 {
+  animation: flow-over 2s cubic-bezier(0.4, 0, 0.2, 1) infinite 0.6s; stroke-dasharray: 60 400;
+}
+
+.svg-animations-section .wind-3 {
+  animation: flow-over 2s cubic-bezier(0.4, 0, 0.2, 1) infinite 1.2s; stroke-width: 1; opacity: 0.3;
+}
+
+.svg-animations-section .wind-under {
+  animation: flow-over 2s linear infinite 0.3s;
+}
+
+@keyframes flow-over {
+            0% { stroke-dashoffset: 440; }
+            100% { stroke-dashoffset: 0; }
+        }
+/* Styles from svg pack music brand.html */
+/* =========================================
+           ANIMATION 1: DIGITAL OSCILLOSCOPE (Fixed!)
+           ========================================= */
+        .synth-screen {
+  fill: #0c0c12;
+            stroke: #222;
+            stroke-width: 2;
+            rx: 15;
+}
+
+.svg-animations-section .synth-grid {
+  fill: none;
+            stroke: #00f0ff;
+            stroke-width: 1;
+            opacity: 0.1;
+}
+
+.svg-animations-section .wave-group {
+  mix-blend-mode: screen;
+}
+
+.svg-animations-section /* 
+           THE FIX: Separate the sliding and the scaling.
+           The .slide-wrapper moves horizontally.
+           The .wave stretches vertically.
+        */
+        .slide-1 {
+  animation: slide-left 3s linear infinite;
+}
+
+.svg-animations-section .slide-2 {
+  animation: slide-left 4s linear infinite;
+}
+
+.svg-animations-section .slide-3 {
+  animation: slide-left 2s linear infinite;
+}
+
+.svg-animations-section .wave {
+  fill: none;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            transform-origin: 100px 100px;
+}
+
+.svg-animations-section .wave-1 {
+  stroke: #ff007f;
+            filter: drop-shadow(0 0 4px #ff007f);
+            animation: amp-wave 1.5s ease-in-out infinite alternate;
+}
+
+.svg-animations-section .wave-2 {
+  stroke: #7000ff;
+            stroke-width: 4;
+            filter: drop-shadow(0 0 6px #7000ff);
+            animation: amp-wave 2.1s ease-in-out infinite alternate-reverse;
+}
+
+.svg-animations-section .wave-3 {
+  stroke: #00f0ff;
+            filter: drop-shadow(0 0 4px #00f0ff);
+            animation: amp-wave 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes slide-left {
+            0% { transform: translateX(0); }
+            /* The path math loops perfectly every 200px */
+            100% { transform: translateX(-200px); } 
+        }
+
+        @keyframes amp-wave {
+            0% { transform: scaleY(0.2); }
+            100% { transform: scaleY(1.8); }
+        }
+
+
+        /* =========================================
+           ANIMATION 2: HIGH-FIDELITY TURNTABLE
+           ========================================= */
+        .platter-group {
+  transform-origin: 100px 100px;
+            animation: spin-record 1.8s linear infinite;
+}
+
+.svg-animations-section .platter-base {
+  fill: #1a1a1a;
+}
+
+.svg-animations-section .strobe-edge {
+  fill: none;
+            stroke: #333;
+            stroke-width: 6;
+            stroke-dasharray: 4 4;
+}
+
+.svg-animations-section .record {
+  fill: #0a0a0c;
+}
+
+.svg-animations-section .groove {
+  fill: none;
+            stroke: #1c1c22;
+            stroke-width: 1.5;
+}
+
+.svg-animations-section .label-bg {
+  fill: #ff007f;
+}
+
+.svg-animations-section .label-graphic {
+  fill: none;
+            stroke: #09090c;
+            stroke-width: 2;
+            stroke-dasharray: 10 10;
+}
+
+.svg-animations-section .record-shine {
+  fill: url(#vinyl-shine);
+            pointer-events: none;
+}
+
+.svg-animations-section .tonearm {
+  fill: none;
+            stroke: #d4af37; 
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transform-origin: 175px 25px; 
+            animation: track-record 10s cubic-bezier(0.2, 0, 0.8, 1) infinite;
+}
+
+.svg-animations-section .cartridge {
+  fill: #222;
+            stroke: #d4af37;
+            stroke-width: 1.5;
+}
+
+@keyframes spin-record {
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes track-record {
+            0%, 5% { transform: rotate(0deg); }
+            10% { transform: rotate(22deg); } 
+            85% { transform: rotate(38deg); } 
+            90%, 100% { transform: rotate(0deg); } 
+        }
+
+
+        /* =========================================
+           ANIMATION 3: HIGH-RES RADIAL VISUALIZER
+           ========================================= */
+        .vis-group {
+  transform-origin: 100px 100px;
+}
+
+.svg-animations-section .freq-ring {
+  fill: none;
+            stroke-linecap: butt; 
+            transform-origin: 100px 100px;
+            mix-blend-mode: screen;
+}
+
+.svg-animations-section .ring-treb {
+  stroke: url(#neon-grad);
+            stroke-width: 12;
+            stroke-dasharray: 2 6; 
+            animation: eq-pulse 0.4s ease-in-out infinite alternate, spin-slow 15s linear infinite;
+}
+
+.svg-animations-section .ring-mid {
+  stroke: url(#neon-grad);
+            stroke-width: 18;
+            stroke-dasharray: 4 8; 
+            animation: eq-pulse 0.7s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate-reverse, spin-slow 20s linear infinite reverse;
+}
+
+.svg-animations-section .ring-bass {
+  stroke: url(#neon-grad);
+            stroke-width: 25;
+            stroke-dasharray: 8 12; 
+            animation: eq-pulse 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite alternate, spin-slow 25s linear infinite;
+}
+
+.svg-animations-section .sub-core {
+  fill: #00f0ff;
+            opacity: 0.2;
+            transform-origin: 100px 100px;
+            animation: sub-bump 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite alternate;
+}
+
+@keyframes eq-pulse {
+            0% { transform: scale(0.85); opacity: 0.4; }
+            100% { transform: scale(1.15); opacity: 1; filter: drop-shadow(0 0 8px rgba(0,240,255,0.5)); }
+        }
+
+        @keyframes sub-bump {
+            0% { transform: scale(0.8); opacity: 0.1; }
+            100% { transform: scale(1.3); opacity: 0.5; filter: drop-shadow(0 0 15px #00f0ff); }
+        }
+
+        @keyframes spin-slow {
+            100% { transform: rotate(360deg); }
+        }
+/* Styles from svg pack space probe.html */
+/* =========================================
+           ANIMATION 1: EVENT HORIZON (Flawless 3D Math)
+           ========================================= */
+        .black-hole-core {
+  fill: #000000;
+            stroke: #00e5ff;
+            stroke-width: 2;
+            filter: drop-shadow(0 0 15px #00e5ff);
+}
+
+.svg-animations-section .orbit-track {
+  fill: none;
+            stroke: #122230;
+            stroke-width: 1.5;
+}
+
+.svg-animations-section /* Smooth, .svg-animations-section non-glitching comet tails */
+        .orbit-energy {
+  fill: none;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 40 400; /* Long enough to never clip */
+}
+
+.svg-animations-section .energy-1 {
+  stroke: #00e5ff; 
+            filter: drop-shadow(0 0 8px #00e5ff);
+            animation: orbit-flow 3s linear infinite;
+}
+
+.svg-animations-section .energy-2 {
+  stroke: #ffaa00; 
+            filter: drop-shadow(0 0 8px #ffaa00);
+            animation: orbit-flow-rev 4s linear infinite;
+}
+
+.svg-animations-section .energy-3 {
+  stroke: #8a2be2; 
+            filter: drop-shadow(0 0 8px #8a2be2);
+            animation: orbit-flow 5s linear infinite;
+}
+
+/* Smooth continuous math for the dash-offsets */
+        @keyframes orbit-flow { 0% { stroke-dashoffset: 440; } 100% { stroke-dashoffset: 0; } }
+        @keyframes orbit-flow-rev { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 440; } }
+
+
+        /* =========================================
+           ANIMATION 2: ORBITAL RESONANCE (Untouched)
+           ========================================= */
+        .globe-wireframe {
+  fill: none;
+            stroke: #1a2b3c;
+            stroke-width: 1.5;
+}
+
+.svg-animations-section .orbit-path {
+  fill: none;
+            stroke: #345678;
+            stroke-width: 1;
+            stroke-dasharray: 4 4;
+}
+
+.svg-animations-section .satellite {
+  fill: #00e5ff;
+            filter: drop-shadow(0 0 6px #00e5ff);
+            offset-path: path("M 20 100 A 80 30 0 1 0 180 100 A 80 30 0 1 0 20 100");
+            animation: orbit-travel 4s linear infinite;
+}
+
+.svg-animations-section .sat-2 {
+  fill: #ffaa00;
+            filter: drop-shadow(0 0 6px #ffaa00);
+            offset-path: path("M 100 20 A 30 80 0 1 0 100 180 A 30 80 0 1 0 100 20");
+            animation: orbit-travel 6s linear infinite;
+}
+
+.svg-animations-section .sat-3 {
+  fill: #ffffff;
+            filter: drop-shadow(0 0 6px #ffffff);
+            offset-path: path("M 40 40 A 80 80 0 1 0 160 160 A 80 80 0 1 0 40 40");
+            animation: orbit-travel 8s linear infinite reverse;
+}
+
+@keyframes orbit-travel {
+            0% { offset-distance: 0%; transform: scale(0.8); }
+            50% { transform: scale(1.5); } 
+            100% { offset-distance: 100%; transform: scale(0.8); }
+        }
+
+
+        /* =========================================
+           ANIMATION 3: DEEP SPACE PROBE (Perfect Proportions)
+           ========================================= */
+        .solar-panel {
+  fill: #0b0c10;
+            stroke: #00e5ff;
+            stroke-width: 1.5;
+}
+
+.svg-animations-section .panel-grid {
+  stroke: #00e5ff;
+            stroke-width: 1;
+            opacity: 0.4;
+}
+
+.svg-animations-section .chassis-main {
+  fill: #1a1c23;
+            stroke: #345678;
+            stroke-width: 2;
+            stroke-linejoin: round;
+}
+
+.svg-animations-section .chassis-core {
+  fill: #030305;
+            stroke: #00e5ff;
+            stroke-width: 1.5;
+            animation: core-glow 2s ease-in-out infinite alternate;
+}
+
+.svg-animations-section .nozzle {
+  fill: #0b0c10;
+            stroke: #555;
+            stroke-width: 2;
+            stroke-linejoin: round;
+}
+
+.svg-animations-section .beam-glow {
+  fill: url(#beam-grad);
+}
+
+.svg-animations-section .mag-ring {
+  fill: none;
+            stroke: #00e5ff;
+            stroke-width: 2;
+            transform-origin: 100px 95px; /* Anchored exactly to the top of the beam */
+            animation: slide-ring 1.8s cubic-bezier(0.2, 0, 0.8, 1) infinite;
+}
+
+.svg-animations-section .mr-1 {
+  animation-delay: 0s;
+}
+
+.svg-animations-section .mr-2 {
+  animation-delay: 0.6s;
+}
+
+.svg-animations-section .mr-3 {
+  animation-delay: 1.2s;
+}
+
+@keyframes core-glow {
+            0% { filter: drop-shadow(0 0 2px #00e5ff); }
+            100% { filter: drop-shadow(0 0 8px #00e5ff); }
+        }
+
+        @keyframes slide-ring {
+            /* 
+               The math is now perfectly constrained to the beam's width.
+               Drops 75px and scales horizontally to exactly 28% to perfectly hug the tapered edges.
+            */
+            0% { transform: translateY(0) scaleX(1); opacity: 0; stroke-width: 4; stroke: #ffffff;}
+            15% { opacity: 1; stroke: #00e5ff;}
+            80% { opacity: 0.8; }
+            100% { transform: translateY(75px) scaleX(0.28); opacity: 0; stroke-width: 1; stroke: #8a2be2;}
+        }
+/* Styles from svg pack sports.html */
+/* =========================================
+           ANIMATION 1: VELOCITY TRACK (Smooth Light Trails)
+           ========================================= */
+        .track-bg {
+  fill: none;
+            stroke: #141a21; /* Slightly darker to make neon pop more */
+            stroke-width: 12;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+}
+
+.svg-animations-section .track-lines {
+  fill: none;
+            stroke: #45a29e;
+            stroke-width: 1;
+            stroke-dasharray: 4 6;
+            opacity: 0.2;
+}
+
+.svg-animations-section .runner {
+  fill: none;
+            stroke-linecap: round;
+            stroke-dashoffset: 504;
+}
+
+.svg-animations-section /* RUNNER 1: CYAN (The Leader) */
+        .runner-1-tail {
+  stroke: #66fcf1;
+            stroke-width: 4;
+            opacity: 0.2; /* Soft fading tail */
+            stroke-dasharray: 100 500; /* Long tail */
+            animation: sprint 2s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+}
+
+.svg-animations-section .runner-1-head {
+  stroke: #ffffff; /* Bright hot core */
+            stroke-width: 4;
+            stroke-dasharray: 15 500; /* Short concentrated head */
+            filter: drop-shadow(0 0 10px #66fcf1) drop-shadow(0 0 4px #66fcf1);
+            animation: sprint 2s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+}
+
+.svg-animations-section /* RUNNER 2: RED (The Challenger) */
+        .runner-2-tail {
+  stroke: #ff3b3f; 
+            stroke-width: 2;
+            opacity: 0.3;
+            stroke-dasharray: 80 500;
+            animation: sprint 2s cubic-bezier(0.7, 0, 0.3, 1) infinite 0.15s;
+}
+
+.svg-animations-section .runner-2-head {
+  stroke: #ffffff; 
+            stroke-width: 2;
+            stroke-dasharray: 10 500;
+            filter: drop-shadow(0 0 8px #ff3b3f);
+            animation: sprint 2s cubic-bezier(0.7, 0, 0.3, 1) infinite 0.15s;
+}
+
+@keyframes sprint {
+            0% { stroke-dashoffset: 504; }
+            100% { stroke-dashoffset: -100; } /* Ensures the entire long tail clears the track */
+        }
+
+        /* =========================================
+           ANIMATION 2: KINETIC IMPACT
+           ========================================= */
+        .court-line {
+  stroke: #1f2833;
+            stroke-width: 4;
+            stroke-linecap: round;
+}
+
+.svg-animations-section .ball-group {
+  animation: arc-move 1.5s linear infinite;
+}
+
+.svg-animations-section .ball {
+  fill: #ff8a00; 
+            animation: bounce-y 1.5s cubic-bezier(0.5, 0, 1, 1) infinite;
+            filter: drop-shadow(0 6px 8px rgba(255, 138, 0, 0.3));
+}
+
+.svg-animations-section .ball-squish {
+  transform-origin: 100px 52px; 
+            animation: squish 1.5s infinite;
+}
+
+.svg-animations-section .impact-ripple {
+  fill: none;
+            stroke: #ff8a00;
+            stroke-width: 2;
+            transform-origin: 100px 168px; 
+            animation: ripple 1.5s ease-out infinite;
+}
+
+@keyframes arc-move {
+            0% { transform: translateX(-60px); }
+            100% { transform: translateX(60px); }
+        }
+
+        @keyframes bounce-y {
+            0%, 100% { transform: translateY(0px); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); }
+            50% { transform: translateY(116px); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); } 
+        }
+
+        @keyframes squish {
+            0%, 45%, 55%, 100% { transform: scaleX(1) scaleY(1); }
+            50% { transform: scaleX(1.3) scaleY(0.6); } 
+        }
+
+        @keyframes ripple {
+            0%, 45% { r: 0; opacity: 1; stroke-width: 4; }
+            50% { r: 0; opacity: 1; stroke-width: 4; }
+            80% { r: 40px; opacity: 0; stroke-width: 0; }
+            100% { r: 40px; opacity: 0; }
+        }
+
+        /* =========================================
+           ANIMATION 3: TACTICAL PLAYBOOK (Cleaned up)
+           ========================================= */
+        .play-grid {
+  stroke: #1f2833;
+            stroke-width: 1;
+}
+
+.svg-animations-section .player-o {
+  fill: #0b0c10;
+            stroke: #66fcf1;
+            stroke-width: 2;
+}
+
+.svg-animations-section .route-dash {
+  fill: none;
+            stroke: #c5c6c7;
+            stroke-width: 1.5;
+            stroke-dasharray: 4 4;
+}
+
+.svg-animations-section .route-dash-highlight {
+  stroke: #66fcf1;
+}
+
+.svg-animations-section .route-cover {
+  fill: none;
+            stroke: #0b0c10; 
+            stroke-width: 4; /* Slightly thicker to ensure perfect masking */
+            stroke-dasharray: 200;
+            stroke-dashoffset: 0;
+            animation: reveal-route 3s ease-out infinite;
+}
+
+.svg-animations-section .cover-delay {
+  animation: reveal-route 3s ease-in-out infinite 0.5s;
+}
+
+.svg-animations-section .arrow-head {
+  fill: none;
+            stroke: #c5c6c7;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            opacity: 0;
+            animation: arrow-appear 3s step-end infinite;
+}
+
+.svg-animations-section .arrow-head-cut {
+  stroke: #66fcf1;
+            animation: arrow-appear 3s step-end infinite 0.5s;
+}
+
+@keyframes reveal-route {
+            0% { stroke-dashoffset: 0; }
+            70%, 100% { stroke-dashoffset: -200; }
+        }
+
+        @keyframes arrow-appear {
+            0%, 65% { opacity: 0; transform: scale(0.5); }
+            70%, 100% { opacity: 1; transform: scale(1); }
+        }

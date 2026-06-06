@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mochi Moon — Launch Email | Email Design Showcase</title>
+  <meta name="description" content="A playful dessert campaign email design for Mochi Moon, a fictional mochi ice cream brand." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       MOCHI MOON — TOKENS
+       ========================================================= */
+    :root {
+      --cobalt: #2745E8;
+      --cobalt-deep: #1B33BA;
+      --cobalt-soft: #4C68F0;
+
+      --pink: #FFB8C9;
+      --pink-soft: #FFD8E0;
+      --pink-pale: #FFE8EE;
+      --pink-deep: #F1748E;
+
+      --cream: #FFF6E8;
+      --cream-warm: #FFEAD4;
+      --cream-deep: #F7E1B8;
+
+      --lavender: #C9B8FF;
+      --lavender-deep: #9F84F0;
+
+      --mango: #FFCB47;
+      --mango-deep: #F0A322;
+
+      --matcha: #B8D875;
+      --matcha-deep: #87B53F;
+
+      --taro: #D7C0F2;
+
+      --ink: #1A1635;
+      --ink-soft: #4A4470;
+      --ink-mute: #8A82AC;
+
+      --white: #ffffff;
+
+      --display: 'Fraunces', 'Recoleta', Georgia, serif;
+      --body: 'Inter', system-ui, -apple-system, sans-serif;
+      --doodle: 'Caveat', cursive;
+
+      --radius-frame: 48px;
+      --radius-inner: 40px;
+      --radius-card: 28px;
+      --radius-pill: 999px;
+
+      --shadow-frame:
+        0 40px 90px -20px rgba(241, 116, 142, 0.45),
+        0 25px 50px -15px rgba(39, 69, 232, 0.18),
+        0 10px 25px -5px rgba(26, 22, 53, 0.08);
+    }
+
+    /* =========================================================
+       RESET
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    img, svg { display: block; max-width: 100%; }
+    button { font: inherit; cursor: pointer; border: none; background: none; }
+    a { color: inherit; text-decoration: none; }
+
+    body {
+      font-family: var(--body);
+      font-weight: 400;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, #FFD6E2 0%, transparent 38%),
+        radial-gradient(circle at 92% 22%, #DCD0FF 0%, transparent 32%),
+        radial-gradient(circle at 8% 78%, #FFE6B8 0%, transparent 32%),
+        radial-gradient(circle at 95% 92%, #B8E0FF 0%, transparent 30%),
+        linear-gradient(180deg, #FFEDF1 0%, #FFF7EE 45%, #FFEDE8 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* =========================================================
+       PAGE BACKGROUND — atmospheric blobs + sprinkles
+       ========================================================= */
+    .page-atmos {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .page-atmos .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.55;
+      mix-blend-mode: multiply;
+    }
+    .blob-1 { width: 460px; height: 460px; top: -120px; left: -100px; background: #FFCAD8; }
+    .blob-2 { width: 380px; height: 380px; top: 30%; right: -120px; background: #CFC1FF; }
+    .blob-3 { width: 420px; height: 420px; bottom: -120px; left: 18%; background: #FFE5B0; opacity: 0.45; }
+    .blob-4 { width: 320px; height: 320px; top: 62%; right: 22%; background: #C8E89F; opacity: 0.35; }
+
+    .page-atmos .sprinkle {
+      position: absolute;
+      opacity: 0.7;
+      animation: float-slow 9s ease-in-out infinite;
+    }
+    .sprinkle-1 { top: 7%; left: 6%; width: 26px; animation-delay: 0s; }
+    .sprinkle-2 { top: 14%; right: 9%; width: 18px; animation-delay: 1.2s; }
+    .sprinkle-3 { top: 36%; left: 4%; width: 22px; animation-delay: 2.4s; }
+    .sprinkle-4 { top: 52%; right: 4%; width: 30px; animation-delay: 0.8s; }
+    .sprinkle-5 { bottom: 18%; left: 8%; width: 20px; animation-delay: 3.1s; }
+    .sprinkle-6 { bottom: 8%; right: 12%; width: 24px; animation-delay: 1.8s; }
+    .sprinkle-7 { top: 78%; left: 46%; width: 16px; animation-delay: 2.6s; }
+    .sprinkle-8 { top: 24%; left: 48%; width: 14px; animation-delay: 4s; }
+
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(8deg); }
+    }
+    /* Animates the independent `translate` property so it composes with
+       (rather than overrides) any `transform` used for centering/rotation. */
+    @keyframes float-soft {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -6px; }
+    }
+
+    /* =========================================================
+       SHOWCASE LAYOUT
+       ========================================================= */
+    .showcase {
+      position: relative;
+      z-index: 1;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 72px 40px 96px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 460px;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .showcase-header {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .crumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(241, 116, 142, 0.2);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .crumb-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pink-deep);
+    }
+    .header-mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .header-mark .moon-mark {
+      width: 28px;
+      height: 28px;
+      background: var(--cobalt);
+      border-radius: 50%;
+      position: relative;
+      overflow: hidden;
+    }
+    .header-mark .moon-mark::after {
+      content: '';
+      position: absolute;
+      top: -4px;
+      right: -8px;
+      width: 22px;
+      height: 22px;
+      background: var(--pink-pale);
+      border-radius: 50%;
+    }
+
+    /* =========================================================
+       EMAIL FRAME (PHONE-STYLE MOCKUP)
+       ========================================================= */
+    .email-stage {
+      display: flex;
+      justify-content: center;
+      position: relative;
+      min-width: 0; /* allow the grid/flex item to shrink below content width */
+    }
+    .email-stage::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110%;
+      height: calc(100% - 80px);
+      background: radial-gradient(ellipse at center, rgba(241, 116, 142, 0.22) 0%, transparent 70%);
+      filter: blur(40px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .email-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      min-width: 0; /* don't let inline-SVG viewBox widths floor the flex item */
+      background: linear-gradient(160deg, #fff 0%, #FFF6F0 100%);
+      border-radius: var(--radius-frame);
+      padding: 10px;
+      box-shadow: var(--shadow-frame);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+    }
+    .email {
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+      background: var(--cream);
+      position: relative;
+    }
+
+    /* =========================================================
+       EMAIL — TOP BRAND BAR
+       ========================================================= */
+    .email-top {
+      background: var(--white);
+      padding: 18px 24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(26, 22, 53, 0.04);
+    }
+    .email-logo-img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+
+    /* =========================================================
+       EMAIL — HERO SECTION
+       ========================================================= */
+    .hero {
+      /* Unified blue: soft top-centre glow fading to flat cobalt at every edge,
+         so the wave dividers can match the cobalt edge seamlessly. */
+      background: radial-gradient(125% 90% at 50% 28%, #3B59F2 0%, var(--cobalt) 66%);
+      position: relative;
+      padding: 44px 26px 70px;
+      color: var(--cream);
+      overflow: hidden;
+    }
+    .hero-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .hero-stars svg {
+      position: absolute;
+      opacity: 0.7;
+    }
+    .hero-stars .s1 { top: 10%; left: 7%; width: 16px; }
+    .hero-stars .s3 { top: 40%; left: 6%; width: 18px; }
+    .hero-stars .s5 { bottom: 34%; left: 12%; width: 12px; }
+    .hero-stars .s6 { bottom: 26%; right: 9%; width: 16px; }
+
+    .hero-eyebrow {
+      text-align: center;
+      font-family: var(--doodle);
+      font-size: 22px;
+      color: var(--pink);
+      transform: rotate(-2deg);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+    .hero-title {
+      font-family: var(--display);
+      font-weight: 900;
+      text-align: center;
+      font-size: 74px;
+      line-height: 0.86;
+      letter-spacing: -0.05em;
+      color: var(--cream);
+      margin: 8px 0 0;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-title span {
+      display: block;
+    }
+    .hero-title .accent {
+      color: var(--pink);
+    }
+    .hero-title .accent-mango {
+      color: var(--mango);
+    }
+    .hero-title .accent-matcha {
+      color: var(--matcha);
+    }
+
+    /* Offer stamp — tucked into the top-right corner so it supports the
+       headline instead of colliding with it. Gentle spin on the ring only. */
+    .discount-badge {
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      width: 84px;
+      height: 84px;
+      z-index: 4;
+      transform: rotate(-8deg);
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,0.22));
+    }
+    .discount-badge .badge-ring {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      animation: spin-slow 26s linear infinite;
+    }
+    @keyframes spin-slow {
+      to { transform: rotate(360deg); }
+    }
+    .discount-badge .badge-inner {
+      position: absolute;
+      inset: 17px;
+      background: var(--pink);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--display);
+      color: var(--cobalt-deep);
+      line-height: 1;
+    }
+    .discount-badge .badge-inner .num {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+    }
+    .discount-badge .badge-inner .off {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      margin-top: 3px;
+    }
+
+    .hero-mochis {
+      position: relative;
+      margin-top: 22px;
+      height: 300px;
+      pointer-events: none;
+    }
+    .hero-cream-splash {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 320px;
+      max-width: 92%;
+      height: auto;
+      opacity: 0.5;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12));
+      z-index: 1;
+    }
+    .hero-cluster-img {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 290px;
+      max-width: 86%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 26px rgba(0,0,0,0.28));
+      animation: float-soft 5s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .hero-doodle-arrow {
+      position: absolute;
+      bottom: 104px;
+      left: 58px;
+      width: 56px;
+      z-index: 3;
+      transform: rotate(-4deg);
+    }
+    .hero-tag {
+      position: absolute;
+      bottom: 86px;
+      left: 14px;
+      font-family: var(--doodle);
+      font-size: 19px;
+      color: var(--mango);
+      transform: rotate(-8deg);
+      z-index: 3;
+    }
+
+    /* =========================================================
+       WAVE DIVIDERS — one consistent transition language.
+       Each wave is two-tone: the top rect matches the section it
+       leaves, the wave path matches the section it enters, so colour
+       blocks blend with no hard horizontal cut lines.
+       ========================================================= */
+    .wave {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: -1px 0;
+    }
+
+    /* =========================================================
+       EMAIL — WELCOME / DISCOUNT SECTION
+       ========================================================= */
+    .welcome {
+      background: linear-gradient(180deg, var(--pink-soft) 0%, var(--pink-pale) 100%);
+      padding: 40px 30px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    /* Peeking mochis kept clear of the centred copy: small, mostly off-edge,
+       placed diagonally (lower-left + upper-right) to frame, not cover. */
+    .welcome-mochi-left {
+      position: absolute;
+      left: -50px;
+      bottom: 36px;
+      width: 92px;
+      height: auto;
+      object-fit: contain;
+      transform: rotate(-13deg);
+      opacity: 0.96;
+      filter: drop-shadow(0 12px 20px rgba(241, 116, 142, 0.28));
+      pointer-events: none;
+      z-index: -1;
+    }
+    .welcome-mochi-right {
+      position: absolute;
+      right: -48px;
+      top: 30px;
+      width: 96px;
+      height: auto;
+      object-fit: contain;
+      transform: rotate(15deg);
+      filter: drop-shadow(0 12px 20px rgba(241, 116, 142, 0.28));
+      pointer-events: none;
+      z-index: -1;
+    }
+    .welcome-kicker {
+      font-family: var(--doodle);
+      font-size: 22px;
+      color: var(--pink-deep);
+      transform: rotate(-1deg);
+      margin-bottom: 4px;
+    }
+    .welcome h2 {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 36px;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin: 8px 0 14px;
+    }
+    .welcome p {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      max-width: 320px;
+      margin: 0 auto 22px;
+    }
+    .discount-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 30px;
+      border: 2px dashed var(--cobalt);
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.6);
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.16em;
+      color: var(--cobalt-deep);
+      margin-bottom: 18px;
+      position: relative;
+    }
+    .discount-pill::before,
+    .discount-pill::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: var(--cobalt);
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .discount-pill::before { left: -4px; }
+    .discount-pill::after { right: -4px; }
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 38px;
+      background: var(--cobalt);
+      color: var(--cream);
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border-radius: var(--radius-pill);
+      box-shadow:
+        0 12px 28px rgba(39, 69, 232, 0.35),
+        inset 0 -3px 0 rgba(0,0,0,0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      z-index: 2;
+    }
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 16px 34px rgba(39, 69, 232, 0.4),
+        inset 0 -3px 0 rgba(0,0,0,0.18);
+    }
+    .cta-button .arrow {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .micro {
+      display: block;
+      margin-top: 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--pink-deep);
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       EMAIL — FLAVORS SECTION
+       ========================================================= */
+    .flavors {
+      background: var(--cream);
+      padding: 36px 22px 48px;
+      position: relative;
+    }
+    .flavors-eyebrow {
+      text-align: center;
+      font-family: var(--doodle);
+      font-size: 24px;
+      color: var(--pink-deep);
+      transform: rotate(-1deg);
+      margin-bottom: -4px;
+    }
+    .flavors-title {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 38px;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      text-align: center;
+      color: var(--ink);
+      margin: 4px 0 28px;
+    }
+    .flavors-title .accent { color: var(--pink-deep); font-style: italic; }
+
+    .flavor {
+      position: relative;
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 22px 18px;
+      border-radius: var(--radius-card);
+      margin-bottom: 18px;
+      overflow: visible;
+    }
+    .flavor.reverse {
+      grid-template-columns: 1fr 130px;
+    }
+    .flavor.reverse .flavor-art { order: 2; }
+    .flavor.reverse .flavor-body { order: 1; text-align: right; }
+    .flavor.reverse .flavor-body .flavor-cta { margin-left: auto; }
+
+    .flavor-1 { background: linear-gradient(135deg, #FFD8E0 0%, #FFB8C9 100%); }
+    .flavor-2 { background: linear-gradient(135deg, #E1F0BD 0%, #B8D875 100%); }
+    .flavor-3 { background: linear-gradient(135deg, #FFE8B0 0%, #FFCB47 100%); }
+    .flavor-4 { background: linear-gradient(135deg, #ECDFFF 0%, #C9B8FF 100%); }
+
+    .flavor-art {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .flavor-art .mochi {
+      width: 124px;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 18px rgba(26, 22, 53, 0.22));
+      animation: float-soft 6s ease-in-out infinite;
+    }
+    .flavor:nth-child(odd) .flavor-art .mochi { animation-delay: 0s; }
+    .flavor:nth-child(even) .flavor-art .mochi { animation-delay: 1.2s; }
+
+    .flavor-tag {
+      position: absolute;
+      font-family: var(--doodle);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      transform: rotate(-6deg);
+    }
+    .flavor-1 .flavor-tag { top: -4px; right: 14px; color: var(--pink-deep); }
+    .flavor-2 .flavor-tag { top: -4px; left: 14px; color: var(--matcha-deep); }
+    .flavor-3 .flavor-tag { top: -4px; right: 14px; color: var(--mango-deep); transform: rotate(4deg); }
+    .flavor-4 .flavor-tag { top: -4px; left: 14px; color: var(--lavender-deep); transform: rotate(-4deg); }
+
+    .flavor-name {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 22px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+    .flavor-desc {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      margin: 0 0 12px;
+    }
+    .flavor-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 6px 14px rgba(26, 22, 53, 0.22);
+      transition: transform 0.2s ease;
+    }
+    .flavor-cta:hover { transform: translateY(-1px); }
+    .flavor-cta .arrow {
+      width: 10px;
+      height: 10px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .flavor-doodle {
+      position: absolute;
+      pointer-events: none;
+    }
+    .flavor-doodle.squiggle-1 { top: -16px; left: 40%; width: 30px; }
+    .flavor-doodle.squiggle-2 { bottom: -14px; right: 30%; width: 26px; }
+    .flavor-doodle.star-1 { top: 50%; right: -8px; width: 18px; transform: translateY(-50%); }
+    .flavor-doodle.star-2 { top: 50%; left: -8px; width: 16px; transform: translateY(-50%); }
+
+    /* =========================================================
+       EMAIL — CLAIMS SECTION
+       ========================================================= */
+    .claims {
+      /* Same unified blue as the hero so both blue moments read as one world. */
+      background: radial-gradient(125% 90% at 50% 32%, #3B59F2 0%, var(--cobalt) 66%);
+      padding: 54px 22px 60px;
+      position: relative;
+      overflow: hidden;
+      color: var(--cream);
+    }
+    .claims-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .claims-stars svg {
+      position: absolute;
+      opacity: 0.85;
+    }
+    .claims-stars .c1 { top: 12%; left: 14%; width: 14px; }
+    .claims-stars .c2 { top: 22%; right: 18%; width: 18px; }
+    .claims-stars .c3 { bottom: 18%; left: 18%; width: 12px; }
+    .claims-stars .c4 { bottom: 14%; right: 14%; width: 16px; }
+    .claims-stars .c5 { top: 50%; left: 6%; width: 10px; }
+    .claims-stars .c6 { top: 50%; right: 6%; width: 14px; }
+
+    .claims-eyebrow {
+      text-align: center;
+      font-family: var(--doodle);
+      font-size: 22px;
+      color: var(--mango);
+      transform: rotate(-2deg);
+      margin-bottom: 4px;
+    }
+    .claims-title {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      text-align: center;
+      color: var(--cream);
+      margin: 4px 0 8px;
+    }
+    .claims-title .accent { color: var(--pink); font-style: italic; }
+    .claims-sub {
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255, 246, 232, 0.8);
+      margin-bottom: 20px;
+      max-width: 280px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .claims-stage {
+      position: relative;
+      height: 380px;
+      margin: 0 auto;
+    }
+    .claims-hero-mochi {
+      position: absolute;
+      width: 224px;
+      max-width: 66%;
+      height: auto;
+      object-fit: contain;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 22px 32px rgba(0,0,0,0.34));
+      animation: float-soft 6s ease-in-out infinite;
+      z-index: 2;
+    }
+    .claim-orbit {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .claim-arc {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.6;
+    }
+
+    .claim-label {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+      white-space: nowrap;
+      z-index: 3;
+    }
+    .claim-label .icon {
+      width: 14px;
+      height: 14px;
+    }
+    .claim-label.cl-1 { top: 1%; left: 1%; background: var(--pink); transform: rotate(-5deg); }
+    .claim-label.cl-2 { top: 8%; right: 1%; background: var(--mango); transform: rotate(5deg); }
+    .claim-label.cl-3 { top: 46%; left: 1%; background: var(--matcha); transform: translateY(-50%) rotate(-4deg); }
+    .claim-label.cl-4 { bottom: 13%; right: 1%; background: var(--lavender); transform: rotate(4deg); }
+    .claim-label.cl-5 { bottom: 0%; left: 50%; background: var(--cream); transform: translateX(-50%) rotate(-2deg); }
+
+    /* =========================================================
+       EMAIL — FINAL CTA SECTION
+       ========================================================= */
+    .final-cta {
+      background: linear-gradient(180deg, var(--pink-soft) 0%, var(--pink-pale) 70%, #FFE8D8 100%);
+      padding: 50px 30px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .final-bg-wordmark {
+      position: absolute;
+      bottom: 130px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 90px;
+      letter-spacing: -0.05em;
+      color: rgba(241, 116, 142, 0.13);
+      line-height: 0.85;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .final-eyebrow {
+      font-family: var(--doodle);
+      font-size: 22px;
+      color: var(--pink-deep);
+      transform: rotate(-2deg);
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 2;
+    }
+    .final-title {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 44px;
+      line-height: 0.9;
+      letter-spacing: -0.045em;
+      color: var(--ink);
+      margin: 6px 0 14px;
+      position: relative;
+      z-index: 2;
+    }
+    .final-title .magic { color: var(--cobalt); font-style: italic; }
+    .final-copy {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      max-width: 320px;
+      margin: 0 auto 22px;
+      position: relative;
+      z-index: 2;
+    }
+    .final-assortment {
+      margin: 28px auto 0;
+      position: relative;
+      z-index: 1;
+      height: 230px;
+    }
+    .assortment-img {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      max-width: 84%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 24px rgba(241, 116, 142, 0.34));
+      animation: float-soft 6s ease-in-out infinite;
+    }
+
+    .final-sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .final-sparkles svg {
+      position: absolute;
+    }
+    .final-sparkles .fs1 { top: 14%; left: 10%; width: 14px; }
+    .final-sparkles .fs2 { top: 8%; right: 12%; width: 18px; }
+    .final-sparkles .fs3 { top: 36%; right: 8%; width: 14px; }
+    .final-sparkles .fs4 { top: 42%; left: 6%; width: 16px; }
+
+    /* =========================================================
+       EMAIL — FOOTER
+       ========================================================= */
+    .email-footer {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 28px 24px 24px;
+      text-align: center;
+    }
+    .footer-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: -0.03em;
+      color: var(--cream);
+      margin-bottom: 14px;
+    }
+    .footer-logo .crescent {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--pink);
+      position: relative;
+      overflow: hidden;
+    }
+    .footer-logo .crescent::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      right: -7px;
+      width: 17px;
+      height: 17px;
+      background: var(--ink);
+      border-radius: 50%;
+    }
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .footer-socials a {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 246, 232, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .footer-socials a:hover { background: rgba(255, 246, 232, 0.2); }
+    .footer-socials svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--cream);
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      font-size: 11px;
+      color: rgba(255, 246, 232, 0.6);
+      margin-bottom: 8px;
+      letter-spacing: 0.06em;
+    }
+    .footer-links a:hover { color: var(--pink); }
+    .footer-copy {
+      font-size: 10px;
+      color: rgba(255, 246, 232, 0.45);
+      letter-spacing: 0.08em;
+    }
+
+    /* =========================================================
+       DESIGN NOTES PANEL
+       ========================================================= */
+    .design-notes {
+      position: sticky;
+      top: 32px;
+      min-width: 0; /* allow the grid item to shrink below content width */
+      background: linear-gradient(160deg, #FFFAF4 0%, #FFF1EE 100%);
+      border: 1.5px solid rgba(241, 116, 142, 0.22);
+      border-radius: 32px;
+      padding: 32px;
+      box-shadow:
+        0 24px 56px -16px rgba(241, 116, 142, 0.25),
+        0 12px 24px -8px rgba(39, 69, 232, 0.08);
+    }
+    .dn-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .dn-tag {
+      padding: 6px 12px;
+      background: rgba(39, 69, 232, 0.08);
+      color: var(--cobalt-deep);
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .dn-tag.pink {
+      background: rgba(241, 116, 142, 0.12);
+      color: var(--pink-deep);
+    }
+    .dn-tag.mango {
+      background: rgba(240, 163, 34, 0.14);
+      color: #B07712;
+    }
+
+    .dn-title {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 36px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin: 0 0 12px;
+    }
+    .dn-title .accent {
+      color: var(--cobalt);
+      font-style: italic;
+    }
+    .dn-sub {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      margin: 0 0 24px;
+    }
+
+    .dn-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(241, 116, 142, 0.18);
+      border-radius: 18px;
+      margin-bottom: 22px;
+    }
+    .dn-meta-item .label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      margin-bottom: 4px;
+    }
+    .dn-meta-item .value {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .dn-concept {
+      padding: 22px 24px;
+      background: linear-gradient(135deg, var(--pink-soft) 0%, var(--pink) 100%);
+      border-radius: 22px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .dn-concept::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+    }
+    .dn-concept .kicker {
+      font-family: var(--doodle);
+      font-size: 18px;
+      color: var(--cobalt);
+      margin-bottom: 4px;
+      position: relative;
+    }
+    .dn-concept .quote {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 30px;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      position: relative;
+    }
+    .dn-concept .quote .em { color: var(--cobalt); font-style: italic; }
+
+    .dn-section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      margin: 0 0 12px;
+    }
+    .dn-section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(241, 116, 142, 0.2);
+    }
+    .dn-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      margin: 0 0 24px;
+    }
+
+    .dn-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .dn-note {
+      display: flex;
+      gap: 14px;
+      padding: 16px 18px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(241, 116, 142, 0.16);
+      border-radius: 18px;
+    }
+    .dn-note .n {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--cobalt);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+    }
+    .dn-note:nth-child(2) .n { background: var(--pink-deep); }
+    .dn-note:nth-child(3) .n { background: var(--mango-deep); }
+    .dn-note .text {
+      flex: 1;
+    }
+    .dn-note h4 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 2px 0 6px;
+    }
+    .dn-note p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    .dn-palette {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .dn-swatch {
+      aspect-ratio: 1;
+      border-radius: 14px;
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04);
+    }
+    .dn-swatch::after {
+      content: attr(data-name);
+      position: absolute;
+      bottom: -16px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--ink-mute);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .dn-flavors {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 28px 0 22px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(241, 116, 142, 0.16);
+      border-radius: 18px;
+    }
+    .dn-flavor {
+      text-align: center;
+    }
+    .dn-flavor img {
+      width: 100%;
+      height: 64px;
+      object-fit: contain;
+      margin-bottom: 6px;
+    }
+    .dn-flavor .name {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 11px;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .dn-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 18px;
+      border-top: 1px solid rgba(241, 116, 142, 0.18);
+      font-size: 11px;
+      color: var(--ink-mute);
+      letter-spacing: 0.06em;
+    }
+    .dn-footer strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       RESPONSIVE
+       ========================================================= */
+    @media (max-width: 1100px) {
+      .showcase {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 48px 24px 72px;
+      }
+      .design-notes {
+        position: relative;
+        top: 0;
+        max-width: 600px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .email-frame {
+        max-width: 440px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .showcase {
+        padding: 32px 16px 56px;
+      }
+      .showcase-header { margin-bottom: 12px; }
+      .crumb { font-size: 11px; padding: 8px 12px; }
+      .header-mark { font-size: 18px; }
+      .design-notes { padding: 24px; border-radius: 26px; }
+      .dn-title { font-size: 30px; }
+      .dn-concept .quote { font-size: 26px; }
+      .dn-palette { grid-template-columns: repeat(6, 1fr); }
+      .email-frame {
+        padding: 8px;
+        border-radius: 38px;
+      }
+      .email { border-radius: 30px; }
+      .hero-title { font-size: 64px; }
+      .discount-badge { width: 78px; height: 78px; top: 14px; right: 18px; }
+      .discount-badge .badge-inner .num { font-size: 21px; }
+      .welcome h2 { font-size: 32px; }
+      .flavors-title { font-size: 34px; }
+      .final-title { font-size: 38px; }
+      .final-bg-wordmark { font-size: 72px; }
+    }
+
+    @media (max-width: 400px) {
+      .hero { padding: 36px 22px 70px; }
+      .hero-title { font-size: 56px; }
+      .welcome { padding: 26px 22px 44px; }
+      .flavors { padding: 32px 16px 40px; }
+      .flavor { padding: 18px 14px; grid-template-columns: 110px 1fr; gap: 10px; }
+      .flavor.reverse { grid-template-columns: 1fr 110px; }
+      .flavor-art { width: 110px; height: 110px; }
+      .flavor-art .mochi { width: 100px; }
+      .flavor-name { font-size: 20px; }
+      .flavor-desc { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       INLINE SVG SYMBOL LIBRARY
+       Reusable assets defined once, referenced via <use>
+       ========================================================= -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <defs>
+
+
+      <!-- Sparkle / star (4-point) -->
+      <symbol id="star4" viewBox="0 0 24 24">
+        <path d="M 12 0 C 13 7, 17 11, 24 12 C 17 13, 13 17, 12 24 C 11 17, 7 13, 0 12 C 7 11, 11 7, 12 0 Z" fill="currentColor"/>
+      </symbol>
+
+      <!-- Small sparkle -->
+      <symbol id="sparkle" viewBox="0 0 24 24">
+        <path d="M 12 2 L 13.5 10.5 L 22 12 L 13.5 13.5 L 12 22 L 10.5 13.5 L 2 12 L 10.5 10.5 Z" fill="currentColor"/>
+      </symbol>
+
+      <!-- Crescent moon: one closed path — outer back arc + concave inner edge -->
+      <symbol id="crescent" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M 21 12.79 A 9 9 0 1 1 11.21 3 A 7 7 0 0 0 21 12.79 Z"/>
+      </symbol>
+
+      <!-- 5-point star -->
+      <symbol id="star5" viewBox="0 0 24 24">
+        <path d="M 12 2 L 14.6 9.2 L 22 9.5 L 16.2 14 L 18.4 21.1 L 12 17 L 5.6 21.1 L 7.8 14 L 2 9.5 L 9.4 9.2 Z" fill="currentColor"/>
+      </symbol>
+
+      <!-- Squiggle scribble -->
+      <symbol id="squiggle" viewBox="0 0 40 16">
+        <path d="M 2 8 Q 8 2, 14 8 T 26 8 T 38 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </symbol>
+
+      <!-- Hand-drawn arrow — one gesture curving up-right, arrowhead at the tip -->
+      <symbol id="doodle-arrow" viewBox="0 0 72 60">
+        <path d="M 8 52 C 18 36, 24 20, 52 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 40 9 L 53 12 L 49 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+
+      <!-- Dotted orbital arc -->
+      <symbol id="dot-arc" viewBox="0 0 120 60">
+        <path d="M 6 50 Q 60 -8, 114 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 6"/>
+      </symbol>
+
+    </defs>
+  </svg>
+
+
+  <!-- =========================================================
+       PAGE ATMOSPHERE
+       ========================================================= -->
+  <div class="page-atmos">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+
+    <svg class="sprinkle sprinkle-1" viewBox="0 0 24 24" style="color: #F58FA3"><use href="#sparkle"/></svg>
+    <svg class="sprinkle sprinkle-2" viewBox="0 0 24 24" style="color: #2745E8"><use href="#star4"/></svg>
+    <svg class="sprinkle sprinkle-3" viewBox="0 0 24 24" style="color: #9F84F0"><use href="#crescent"/></svg>
+    <svg class="sprinkle sprinkle-4" viewBox="0 0 24 24" style="color: #F0A322"><use href="#star5"/></svg>
+    <svg class="sprinkle sprinkle-5" viewBox="0 0 24 24" style="color: #2745E8"><use href="#sparkle"/></svg>
+    <svg class="sprinkle sprinkle-6" viewBox="0 0 24 24" style="color: #F58FA3"><use href="#star4"/></svg>
+    <svg class="sprinkle sprinkle-7" viewBox="0 0 24 24" style="color: #87B53F"><use href="#star5"/></svg>
+    <svg class="sprinkle sprinkle-8" viewBox="0 0 24 24" style="color: #9F84F0"><use href="#sparkle"/></svg>
+  </div>
+
+
+  <!-- =========================================================
+       SHOWCASE
+       ========================================================= -->
+  <main class="showcase">
+
+    <header class="showcase-header">
+      <div class="crumb">
+        <span class="crumb-dot"></span>
+        Email Design Showcase &middot; 2026
+      </div>
+      <div class="header-mark">
+        <span class="moon-mark"></span>
+        Mochi Moon
+      </div>
+    </header>
+
+
+    <!-- ============== EMAIL MOCKUP ============== -->
+    <div class="email-stage">
+      <article class="email-frame" aria-label="Mochi Moon launch email mockup">
+        <div class="email">
+
+          <!-- TOP / BRAND -->
+          <div class="email-top">
+            <img class="email-logo-img" src="assets/mochi-moon-logo.webp" alt="Mochi Moon" />
+          </div>
+
+          <!-- HERO -->
+          <section class="hero" aria-label="Hero — take your first bite">
+            <div class="hero-stars" aria-hidden="true">
+              <svg class="s1" viewBox="0 0 24 24" style="color: #FFC9D2"><use href="#sparkle"/></svg>
+              <svg class="s3" viewBox="0 0 24 24" style="color: #B8D875"><use href="#star5"/></svg>
+              <svg class="s5" viewBox="0 0 24 24" style="color: #C9B8FF"><use href="#star4"/></svg>
+              <svg class="s6" viewBox="0 0 24 24" style="color: #FFC9D2"><use href="#sparkle"/></svg>
+            </div>
+
+            <div class="hero-eyebrow">— new flavors are here —</div>
+            <h1 class="hero-title">
+              <span>TAKE</span>
+              <span class="accent">YOUR</span>
+              <span>FIRST</span>
+              <span class="accent-mango">BITE</span>
+            </h1>
+
+            <div class="discount-badge" aria-label="20% off your first order">
+              <svg class="badge-ring" viewBox="0 0 120 120">
+                <defs>
+                  <path id="circlePath" d="M 60 60 m -45 0 a 45 45 0 1 1 90 0 a 45 45 0 1 1 -90 0"/>
+                </defs>
+                <text font-family="Fraunces, serif" font-weight="800" font-size="11" fill="#FFF6E8" letter-spacing="1.5">
+                  <textPath href="#circlePath" textLength="282" lengthAdjust="spacing">FIRST ORDER · MOCHI MOON ·</textPath>
+                </text>
+              </svg>
+              <div class="badge-inner">
+                <span class="num">20%</span>
+                <span class="off">OFF</span>
+              </div>
+            </div>
+
+            <div class="hero-mochis">
+              <img class="hero-cream-splash" src="assets/cream-wave-splash.webp" alt="" aria-hidden="true" />
+              <img class="hero-cluster-img" src="assets/hero-mochi-cluster.webp" alt="A cluster of Mochi Moon flavors cut open to show creamy ice cream centers" />
+            </div>
+
+            <svg class="hero-doodle-arrow" viewBox="0 0 72 60" style="color: #FFCB47"><use href="#doodle-arrow"/></svg>
+            <div class="hero-tag">so soft</div>
+          </section>
+
+          <!-- WAVE (hero cobalt -> welcome pink) -->
+          <svg class="wave" viewBox="0 0 440 64" preserveAspectRatio="none" aria-hidden="true">
+            <rect width="440" height="64" fill="#2745E8"/>
+            <path d="M 0 30 C 73 54, 147 14, 220 28 C 293 42, 367 16, 440 30 L 440 64 L 0 64 Z" fill="#FFD8E0"/>
+          </svg>
+
+          <!-- WELCOME / DISCOUNT -->
+          <section class="welcome" aria-label="Welcome and discount">
+            <img class="welcome-mochi-left" src="assets/strawberry-cloud-mochi.webp" alt="" aria-hidden="true" />
+            <img class="welcome-mochi-right" src="assets/matcha-melt-mochi.webp" alt="" aria-hidden="true" />
+
+            <div class="welcome-kicker">welcome, sweet one</div>
+            <h2>welcome to<br/>Mochi Moon</h2>
+            <p>Soft, chewy mochi wrapped around creamy ice cream flavors made for sweet little moments.</p>
+
+            <div class="discount-pill">MOON20</div>
+            <br/>
+            <a href="#" class="cta-button">
+              Use Discount
+              <svg class="arrow" viewBox="0 0 24 24"><path d="M 5 12 L 19 12 M 13 6 L 19 12 L 13 18"/></svg>
+            </a>
+            <span class="micro">* limited time — new flavors monthly</span>
+          </section>
+
+          <!-- WAVE (welcome pink -> flavors cream) -->
+          <svg class="wave" viewBox="0 0 440 64" preserveAspectRatio="none" aria-hidden="true">
+            <rect width="440" height="64" fill="#FFE8EE"/>
+            <path d="M 0 30 C 73 54, 147 14, 220 28 C 293 42, 367 16, 440 30 L 440 64 L 0 64 Z" fill="#FFF6E8"/>
+          </svg>
+
+          <!-- FLAVORS -->
+          <section class="flavors" aria-label="Flavors">
+            <div class="flavors-eyebrow">— four little moments —</div>
+            <h2 class="flavors-title">pick your <span class="accent">flavor</span></h2>
+
+            <!-- Flavor 1 — Strawberry Cloud -->
+            <article class="flavor flavor-1">
+              <span class="flavor-tag">so pink ✿</span>
+              <svg class="flavor-doodle squiggle-1" viewBox="0 0 40 16" style="color: rgba(241,116,142,0.5)"><use href="#squiggle"/></svg>
+              <div class="flavor-art">
+                <img class="mochi" src="assets/strawberry-cloud-mochi.webp" alt="Strawberry Cloud mochi" />
+              </div>
+              <div class="flavor-body">
+                <h3 class="flavor-name">Strawberry Cloud</h3>
+                <p class="flavor-desc">Pillowy mochi hugging strawberry cream that tastes like a summer afternoon.</p>
+                <a href="#" class="flavor-cta">
+                  Buy Now
+                  <svg class="arrow" viewBox="0 0 24 24"><path d="M 5 12 L 19 12 M 13 6 L 19 12 L 13 18"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Flavor 2 — Matcha Melt (reversed) -->
+            <article class="flavor flavor-2 reverse">
+              <span class="flavor-tag">earthy ✦</span>
+              <svg class="flavor-doodle squiggle-2" viewBox="0 0 40 16" style="color: rgba(135,181,63,0.6)"><use href="#squiggle"/></svg>
+              <div class="flavor-art">
+                <img class="mochi" src="assets/matcha-melt-mochi.webp" alt="Matcha Melt mochi" />
+              </div>
+              <div class="flavor-body">
+                <h3 class="flavor-name">Matcha Melt</h3>
+                <p class="flavor-desc">Earthy matcha cream wrapped in a soft, chewy bite — like a hug from Kyoto.</p>
+                <a href="#" class="flavor-cta">
+                  Buy Now
+                  <svg class="arrow" viewBox="0 0 24 24"><path d="M 5 12 L 19 12 M 13 6 L 19 12 L 13 18"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Flavor 3 — Mango Glow -->
+            <article class="flavor flavor-3">
+              <span class="flavor-tag">sunshine!</span>
+              <svg class="flavor-doodle squiggle-1" viewBox="0 0 40 16" style="color: rgba(240,163,34,0.55)"><use href="#squiggle"/></svg>
+              <div class="flavor-art">
+                <img class="mochi" src="assets/mango-glow-mochi.webp" alt="Mango Glow mochi" />
+              </div>
+              <div class="flavor-body">
+                <h3 class="flavor-name">Mango Glow</h3>
+                <p class="flavor-desc">Bright mango cream with a tropical, sunshine-y finish in every bite.</p>
+                <a href="#" class="flavor-cta">
+                  Buy Now
+                  <svg class="arrow" viewBox="0 0 24 24"><path d="M 5 12 L 19 12 M 13 6 L 19 12 L 13 18"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Flavor 4 — Taro Dream (reversed) -->
+            <article class="flavor flavor-4 reverse">
+              <span class="flavor-tag">dreamy ☾</span>
+              <svg class="flavor-doodle squiggle-2" viewBox="0 0 40 16" style="color: rgba(159,132,240,0.6)"><use href="#squiggle"/></svg>
+              <div class="flavor-art">
+                <img class="mochi" src="assets/taro-dream-mochi.webp" alt="Taro Dream mochi" />
+              </div>
+              <div class="flavor-body">
+                <h3 class="flavor-name">Taro Dream</h3>
+                <p class="flavor-desc">Sweet, dreamy taro cream tucked into a violet little pillow of joy.</p>
+                <a href="#" class="flavor-cta">
+                  Buy Now
+                  <svg class="arrow" viewBox="0 0 24 24"><path d="M 5 12 L 19 12 M 13 6 L 19 12 L 13 18"/></svg>
+                </a>
+              </div>
+            </article>
+          </section>
+
+          <!-- WAVE (flavors cream -> claims cobalt) -->
+          <svg class="wave" viewBox="0 0 440 64" preserveAspectRatio="none" aria-hidden="true">
+            <rect width="440" height="64" fill="#FFF6E8"/>
+            <path d="M 0 30 C 73 54, 147 14, 220 28 C 293 42, 367 16, 440 30 L 440 64 L 0 64 Z" fill="#2745E8"/>
+          </svg>
+
+          <!-- CLAIMS -->
+          <section class="claims" aria-label="Why Mochi Moon">
+            <div class="claims-stars" aria-hidden="true">
+              <svg class="c1" viewBox="0 0 24 24" style="color: #FFC9D2"><use href="#sparkle"/></svg>
+              <svg class="c2" viewBox="0 0 24 24" style="color: #FFCB47"><use href="#star4"/></svg>
+              <svg class="c3" viewBox="0 0 24 24" style="color: #B8D875"><use href="#star5"/></svg>
+              <svg class="c4" viewBox="0 0 24 24" style="color: #FFF6E8"><use href="#sparkle"/></svg>
+              <svg class="c5" viewBox="0 0 24 24" style="color: #C9B8FF"><use href="#star4"/></svg>
+              <svg class="c6" viewBox="0 0 24 24" style="color: #FFC9D2"><use href="#star5"/></svg>
+            </div>
+
+            <div class="claims-eyebrow">— made the slow way —</div>
+            <h2 class="claims-title">tiny bites,<br/><span class="accent">big magic</span></h2>
+            <p class="claims-sub">Every Mochi Moon starts soft, ends creamy, and never compromises in the middle.</p>
+
+            <div class="claims-stage">
+              <!-- Dotted orbit -->
+              <svg class="claim-arc" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
+                <ellipse cx="200" cy="200" rx="170" ry="150" fill="none" stroke="rgba(255,246,232,0.35)" stroke-width="2" stroke-dasharray="2 8"/>
+              </svg>
+
+              <!-- Floating labels -->
+              <span class="claim-label cl-1">
+                <svg class="icon" viewBox="0 0 24 24" style="color: #1A1635"><use href="#sparkle"/></svg>
+                soft chewy shell
+              </span>
+              <span class="claim-label cl-2">
+                <svg class="icon" viewBox="0 0 24 24" style="color: #1A1635"><use href="#star4"/></svg>
+                creamy center
+              </span>
+              <span class="claim-label cl-3">
+                <svg class="icon" viewBox="0 0 24 24" style="color: #1A1635"><use href="#star5"/></svg>
+                real fruit flavor
+              </span>
+              <span class="claim-label cl-4">
+                <svg class="icon" viewBox="0 0 24 24" style="color: #1A1635"><use href="#crescent"/></svg>
+                handmade feel
+              </span>
+              <span class="claim-label cl-5">
+                <svg class="icon" viewBox="0 0 24 24" style="color: #F1748E"><use href="#sparkle"/></svg>
+                no boring bites
+              </span>
+
+              <!-- Hero bitten mochi -->
+              <img class="claims-hero-mochi" src="assets/bitten-mochi-cross-section.webp" alt="A Mochi Moon with a bite taken out, revealing the creamy center and real fruit" />
+            </div>
+          </section>
+
+          <!-- WAVE (claims cobalt -> final pink) -->
+          <svg class="wave" viewBox="0 0 440 64" preserveAspectRatio="none" aria-hidden="true">
+            <rect width="440" height="64" fill="#2745E8"/>
+            <path d="M 0 30 C 73 54, 147 14, 220 28 C 293 42, 367 16, 440 30 L 440 64 L 0 64 Z" fill="#FFD8E0"/>
+          </svg>
+
+          <!-- FINAL CTA -->
+          <section class="final-cta" aria-label="Final call to action">
+            <div class="final-bg-wordmark" aria-hidden="true">mochi moon</div>
+
+            <div class="final-sparkles" aria-hidden="true">
+              <svg class="fs1" viewBox="0 0 24 24" style="color: #2745E8"><use href="#sparkle"/></svg>
+              <svg class="fs2" viewBox="0 0 24 24" style="color: #F1748E"><use href="#star4"/></svg>
+              <svg class="fs3" viewBox="0 0 24 24" style="color: #FFCB47"><use href="#star5"/></svg>
+              <svg class="fs4" viewBox="0 0 24 24" style="color: #9F84F0"><use href="#sparkle"/></svg>
+            </div>
+
+            <div class="final-eyebrow">— our little promise —</div>
+            <h2 class="final-title">
+              soft outside.<br/>
+              <span class="magic">magic inside.</span>
+            </h2>
+            <p class="final-copy">Mochi Moon turns dessert into a tiny moment of joy — colorful, creamy, and made to share.</p>
+
+            <a href="#" class="cta-button">
+              Shop Mochi
+              <svg class="arrow" viewBox="0 0 24 24"><path d="M 5 12 L 19 12 M 13 6 L 19 12 L 13 18"/></svg>
+            </a>
+
+            <div class="final-assortment">
+              <img class="assortment-img" src="assets/final-mochi-assortment.webp" alt="An assortment of Mochi Moon flavors" />
+            </div>
+          </section>
+
+          <!-- FOOTER -->
+          <footer class="email-footer">
+            <div class="footer-logo">
+              <span class="crescent" aria-hidden="true"></span>
+              mochi moon
+            </div>
+            <div class="footer-socials" aria-label="Follow Mochi Moon">
+              <a href="#" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.2-.1 1.6-.1 4.8-.1zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.3-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.1.4-.3 1-.3 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.3 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.1 1 .3 2.1.3 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.3.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.1-.4.3-1 .3-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.3-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.1-1-.3-2.1-.3-1.2-.1-1.6-.1-4.7-.1zm0 3.1a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.2-2.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
+              </a>
+              <a href="#" aria-label="TikTok">
+                <svg viewBox="0 0 24 24"><path d="M16.6 2c.3 2 1.4 3.6 3.4 4v2.4c-1.2 0-2.3-.3-3.4-1v6.8c0 4.4-3.6 7.8-8 6.6-2.6-.7-4.4-3-4.6-5.6-.4-4 2.8-7.4 6.8-7.2v2.6c-.6-.2-1.3-.2-2-.1-2 .3-3 2-2.7 4 .2 1.4 1.2 2.6 2.6 2.9 2 .4 3.6-1.1 3.6-3V2h4.3z"/></svg>
+              </a>
+              <a href="#" aria-label="Pinterest">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12c0 4.2 2.6 7.8 6.3 9.3-.1-.8-.2-2 0-2.9.2-.8 1.2-5 1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.7 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.5 1.9 1.8 0 3.2-1.9 3.2-4.7 0-2.4-1.8-4.2-4.4-4.2-3 0-4.8 2.2-4.8 4.6 0 .9.3 1.9.8 2.4.1.1.1.2.1.3l-.3 1.1c0 .2-.2.2-.4.1-1.3-.6-2.1-2.5-2.1-4 0-3.3 2.4-6.3 6.9-6.3 3.6 0 6.4 2.6 6.4 6 0 3.6-2.3 6.5-5.4 6.5-1.1 0-2.1-.6-2.4-1.2l-.7 2.5c-.2 1-.9 2.2-1.4 2.9 1 .3 2.1.5 3.2.5 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+              </a>
+              <a href="#" aria-label="Email">
+                <svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.6 7H19.4L12 12.2zm0 2.3L3.6 8.7V18h16.8V8.7L12 14.5z"/></svg>
+              </a>
+            </div>
+            <div class="footer-links">
+              <a href="#">unsubscribe</a>
+              <a href="#">view in browser</a>
+              <a href="#">contact</a>
+            </div>
+            <div class="footer-copy">&copy; 2026 Mochi Moon &middot; made with love &amp; cream</div>
+          </footer>
+
+        </div>
+      </article>
+    </div>
+
+
+    <!-- ============== DESIGN NOTES PANEL ============== -->
+    <aside class="design-notes" aria-label="Design notes and campaign information">
+
+      <div class="dn-tags">
+        <span class="dn-tag">Email Design</span>
+        <span class="dn-tag pink">Ecommerce</span>
+        <span class="dn-tag mango">2026</span>
+      </div>
+
+      <h1 class="dn-title">Mochi Moon<br/><span class="accent">Launch Email</span></h1>
+      <p class="dn-sub">A playful dessert campaign email built around flavor discovery, discount urgency, and bold product storytelling.</p>
+
+      <div class="dn-meta">
+        <div class="dn-meta-item">
+          <span class="label">Campaign Type</span>
+          <span class="value">Product launch</span>
+        </div>
+        <div class="dn-meta-item">
+          <span class="label">Brand</span>
+          <span class="value">Mochi Moon</span>
+        </div>
+        <div class="dn-meta-item">
+          <span class="label">Category</span>
+          <span class="value">Mochi dessert</span>
+        </div>
+        <div class="dn-meta-item">
+          <span class="label">Format</span>
+          <span class="value">Mobile-first email</span>
+        </div>
+      </div>
+
+      <div class="dn-concept">
+        <div class="kicker">campaign concept</div>
+        <div class="quote">take your<br/><span class="em">first bite.</span></div>
+      </div>
+
+      <h3 class="dn-section-label">Description</h3>
+      <p class="dn-desc">A colorful ecommerce email concept for a fictional mochi dessert brand. The campaign uses bold typography, floating product cutouts, flavor modules, playful doodles, and discount-driven CTA moments to create a sweet, energetic mobile-first email experience.</p>
+
+      <h3 class="dn-section-label">Design Notes</h3>
+      <div class="dn-notes">
+        <div class="dn-note">
+          <div class="n">1</div>
+          <div class="text">
+            <h4>Playful dessert energy</h4>
+            <p>Bright color blocking, rounded typography, and soft cream shapes make the brand feel fun, sweet, and instantly memorable.</p>
+          </div>
+        </div>
+        <div class="dn-note">
+          <div class="n">2</div>
+          <div class="text">
+            <h4>Flavor-first storytelling</h4>
+            <p>Each flavor gets its own visual moment so the email feels like a product discovery journey, not just a single promotion.</p>
+          </div>
+        </div>
+        <div class="dn-note">
+          <div class="n">3</div>
+          <div class="text">
+            <h4>Mobile ecommerce rhythm</h4>
+            <p>Stacked layout, large CTAs, discount code, and bold product sections are designed for fast scanning and high engagement on mobile.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="dn-section-label">Palette</h3>
+      <div class="dn-palette">
+        <div class="dn-swatch" data-name="Cobalt" style="background: #2745E8"></div>
+        <div class="dn-swatch" data-name="Pink" style="background: #FFB8C9"></div>
+        <div class="dn-swatch" data-name="Cream" style="background: #FFF6E8"></div>
+        <div class="dn-swatch" data-name="Mango" style="background: #FFCB47"></div>
+        <div class="dn-swatch" data-name="Matcha" style="background: #B8D875"></div>
+        <div class="dn-swatch" data-name="Taro" style="background: #C9B8FF"></div>
+      </div>
+
+      <div class="dn-flavors">
+        <div class="dn-flavor">
+          <img src="assets/strawberry-cloud-mochi.webp" alt="Strawberry Cloud mochi" />
+          <div class="name">Strawberry<br/>Cloud</div>
+        </div>
+        <div class="dn-flavor">
+          <img src="assets/matcha-melt-mochi.webp" alt="Matcha Melt mochi" />
+          <div class="name">Matcha<br/>Melt</div>
+        </div>
+        <div class="dn-flavor">
+          <img src="assets/mango-glow-mochi.webp" alt="Mango Glow mochi" />
+          <div class="name">Mango<br/>Glow</div>
+        </div>
+        <div class="dn-flavor">
+          <img src="assets/taro-dream-mochi.webp" alt="Taro Dream mochi" />
+          <div class="name">Taro<br/>Dream</div>
+        </div>
+      </div>
+
+      <div class="dn-footer">
+        <span><strong>Mochi Moon</strong> · concept email</span>
+      </div>
+
+    </aside>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(textutil -convert txt -stdout \"assets/contact me component/contact.rtf\")",
+      "Bash(npx tsc *)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(npm run *)",
+      "Bash(xargs -I{} ls -la \"{}\")",
+      "Bash(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 \"Screen Recording 2026-06-05 at 7.01.02 PM.mov\")",
+      "Bash(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 \"Screen Recording 2026-06-05 at 7.01.02 PM.mov\")",
+      "Bash(which ffmpeg *)",
+      "Bash(/opt/homebrew/bin/ffprobe -v error -show_entries format=duration:stream=width,height -of default=noprint_wrappers=1 '/Users/auramaxer/Downloads/Portfolio/assets/mac screen component/Screen Recording 2026-06-05 at 7.01.02 PM.mov')",
+      "Bash(/opt/homebrew/bin/ffmpeg -i mac-recording.mov -vf \"fps=2,scale=900:-1\" _frames/f_%03d.jpg -hide_banner -loglevel error)",
+      "Bash(/opt/homebrew/bin/ffmpeg -i mac-recording.mov -vf \"fps=4,scale=760:-1\" _frames/f_%03d.jpg -hide_banner -loglevel error)"
+    ]
+  }
+}

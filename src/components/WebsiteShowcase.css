@@ -1,0 +1,338 @@
+.showcase-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 24px;
+  background: rgba(19, 32, 33, 0.4);
+  border: 1px solid rgba(135, 175, 192, 0.1);
+  padding: 2rem 0;
+  /* No overflow:hidden here — it breaks 3D hit-testing on outer lanes */
+}
+
+@media (min-width: 768px) {
+  .showcase-wrap {
+    height: 800px;
+    padding: 0;
+    overflow: visible;
+    clip-path: inset(0 round 24px);
+  }
+}
+
+.showcase-inner {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.showcase-3d-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 0 1rem;
+}
+
+@media (min-width: 768px) {
+  .showcase-3d-container {
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    overflow: visible;
+    transform-style: preserve-3d;
+  }
+}
+
+.showcase-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .showcase-grid {
+    width: 100%;
+    max-width: 1380px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    transform-style: preserve-3d;
+    transform: rotateZ(-35deg) scale(1.05);
+    transform-origin: center center;
+  }
+}
+
+/* Column is the clipping viewport for its lane */
+.showcase-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  pointer-events: auto;
+}
+
+@media (min-width: 768px) {
+  .showcase-column {
+    align-items: flex-start;
+    overflow: visible;
+  }
+}
+
+/* Lane is the moving conveyor track — no gap, groups handle spacing */
+.showcase-lane {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  will-change: transform;
+  animation: showcase-conveyor 45s linear infinite;
+  pointer-events: auto;
+}
+
+.showcase-lane--static {
+  animation: none;
+  will-change: auto;
+}
+
+.showcase-lane--paused {
+  animation-play-state: paused !important;
+}
+
+/* Pause conveyor on hover so users can read and click */
+.showcase-lane:hover {
+  animation-play-state: paused;
+}
+
+/* Each group is one identical set of cards, with bottom padding matching the card gap
+   so that the spacing between the last card of group N and the first card of group N+1
+   is visually identical to the spacing between cards within a group.
+   This makes all 3 groups the exact same rendered height, so -33.333% is exact. */
+.showcase-lane-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  width: 100%;
+  pointer-events: auto;
+}
+
+@keyframes showcase-conveyor {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -33.333%, 0);
+  }
+}
+
+/* Card slot — positioned relative for grid-line absolute children */
+.showcase-card-slot {
+  position: relative;
+  width: 100%;
+  pointer-events: auto;
+}
+
+.showcase-card {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0d1518;
+  border: 1px solid rgba(135, 175, 192, 0.15);
+  box-shadow: 0 10px 30px -10px rgba(2, 6, 7, 0.5);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  pointer-events: auto;
+}
+
+.showcase-card:hover {
+  border-color: rgba(135, 175, 192, 0.4);
+  box-shadow: 0 20px 40px -10px rgba(2, 6, 7, 0.8), 0 0 20px rgba(135, 175, 192, 0.1);
+}
+
+.showcase-card.is-disabled {
+  opacity: 0.8;
+}
+
+.showcase-card.is-disabled:hover {
+  border-color: rgba(135, 175, 192, 0.15);
+  box-shadow: 0 10px 30px -10px rgba(2, 6, 7, 0.5);
+}
+
+.showcase-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(135, 175, 192, 0.16), transparent 42%),
+    linear-gradient(145deg, rgba(16, 26, 42, 0.92), rgba(13, 21, 24, 0.98) 58%, rgba(19, 32, 33, 0.92));
+}
+
+.showcase-image-wrap::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  content: "";
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(13, 21, 24, 0.5), transparent 12%, transparent 88%, rgba(13, 21, 24, 0.5)),
+    linear-gradient(180deg, rgba(232, 242, 255, 0.08), transparent 28%, rgba(2, 6, 7, 0.22));
+}
+
+.showcase-image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 1rem 1.8rem rgba(2, 6, 7, 0.35));
+  transition: filter 0.5s ease;
+}
+
+.showcase-card:not(.is-disabled):hover .showcase-image {
+  filter: drop-shadow(0 1.25rem 2rem rgba(2, 6, 7, 0.45));
+}
+
+/* Card overlay — gradient content area at bottom of card */
+.showcase-card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.25rem;
+  background: linear-gradient(180deg, rgba(13, 21, 24, 0) 0%, rgba(13, 21, 24, 0.9) 100%);
+  pointer-events: none;
+}
+
+.showcase-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.showcase-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e8f2ff;
+  margin: 0;
+}
+
+.showcase-status {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.5rem;
+  border-radius: 99px;
+  font-weight: 500;
+}
+
+.showcase-status.live {
+  background: rgba(194, 161, 91, 0.15);
+  color: #c2a15b;
+  border: 1px solid rgba(194, 161, 91, 0.3);
+}
+
+.showcase-status.coming-soon {
+  background: rgba(135, 175, 192, 0.1);
+  color: rgba(135, 175, 192, 0.8);
+  border: 1px solid rgba(135, 175, 192, 0.2);
+}
+
+.showcase-desc {
+  font-size: 0.875rem;
+  color: rgba(234, 243, 244, 0.7);
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.showcase-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.showcase-tag {
+  font-size: 0.7rem;
+  color: rgba(135, 175, 192, 0.9);
+  background: rgba(19, 32, 33, 0.6);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid rgba(135, 175, 192, 0.2);
+}
+
+/* Grid Lines — decorative only, must not block clicks */
+.grid-line-hz {
+  display: none;
+  pointer-events: none;
+}
+
+.grid-line-vt {
+  display: none;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .grid-line-hz {
+    display: block;
+    position: absolute;
+    top: -1rem;
+    left: -20px;
+    height: 1px;
+    width: calc(100% + 40px);
+    background: linear-gradient(to right, rgba(135, 175, 192, 0.3), rgba(135, 175, 192, 0.3) 50%, transparent 0, transparent);
+    background-size: 5px 1px;
+    mask: linear-gradient(to left, #fff 90%, transparent), linear-gradient(to right, #fff 90%, transparent);
+    mask-composite: exclude;
+    -webkit-mask: linear-gradient(to left, #fff 90%, transparent), linear-gradient(to right, #fff 90%, transparent);
+    -webkit-mask-composite: xor;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .grid-line-vt {
+    display: block;
+    position: absolute;
+    left: -1rem;
+    top: -20px;
+    width: 1px;
+    height: calc(100% + 40px);
+    background: linear-gradient(to bottom, rgba(135, 175, 192, 0.3), rgba(135, 175, 192, 0.3) 50%, transparent 0, transparent);
+    background-size: 1px 5px;
+    mask: linear-gradient(to top, #fff 90%, transparent), linear-gradient(to bottom, #fff 90%, transparent);
+    mask-composite: exclude;
+    -webkit-mask: linear-gradient(to top, #fff 90%, transparent), linear-gradient(to bottom, #fff 90%, transparent);
+    -webkit-mask-composite: xor;
+    z-index: 10;
+    pointer-events: none;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .showcase-grid {
+    transform: none !important;
+    top: 0 !important;
+    right: 0 !important;
+  }
+  .showcase-3d-container {
+    transform: none !important;
+    width: 100% !important;
+    padding: 2rem 1rem !important;
+  }
+  .showcase-wrap {
+    height: auto !important;
+  }
+  .showcase-lane {
+    animation: none !important;
+    will-change: auto !important;
+  }
+  .grid-line-hz, .grid-line-vt {
+    display: none !important;
+  }
+}

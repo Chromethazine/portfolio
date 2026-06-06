@@ -1,0 +1,150 @@
+.email-designs-section {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #0c0c0c;
+  padding: 2.4rem 2rem 1.8rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.email-designs-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(135, 175, 192, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(194, 161, 91, 0.04) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.email-designs-section .section-header {
+  text-align: center;
+  margin-bottom: 1.35rem;
+  z-index: 2;
+  max-width: 48rem;
+  padding: 0 1rem;
+}
+
+.email-designs-section .section-title {
+  font-size: clamp(2.15rem, 4.2vw, 3.6rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.0;
+  margin-bottom: 1rem;
+  background: linear-gradient(180deg, #6f7f83 0%, #e8f2ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.email-designs-section .section-subtitle {
+  font-size: clamp(0.82rem, 1.25vw, 1rem);
+  color: rgba(215, 226, 234, 0.72);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.email-designs-grid {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(1rem, 1.6vw, 1.5rem);
+  width: 100%;
+  max-width: 84rem;
+  margin: 0 auto;
+  z-index: 2;
+  flex-wrap: wrap;
+}
+
+.email-card-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(248px, 20vw, 286px);
+  height: clamp(362px, 29.2vw, 418px);
+  position: relative;
+}
+
+.email-card-link-wrapper {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  outline: none;
+}
+
+.email-card-info {
+  margin-top: 0.9rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-width: 100%;
+  padding: 0 0.5rem;
+  z-index: 2;
+}
+
+.email-card-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #e8f2ff;
+  letter-spacing: 0.02em;
+}
+
+.email-card-label {
+  font-size: 0.76rem;
+  color: rgba(135, 175, 192, 0.75);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* Responsiveness adjustments */
+@media (max-width: 1140px) {
+  .email-designs-grid {
+    gap: 1.25rem;
+  }
+  
+  .email-card-container {
+    width: 258px;
+    height: 376px;
+  }
+}
+
+@media (max-width: 768px) {
+  .email-designs-section {
+    padding: 3.25rem 1rem 2.4rem;
+  }
+  
+  .email-designs-grid {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.05rem 0.85rem;
+  }
+
+  .email-card-container {
+    width: clamp(132px, 36vw, 150px);
+    height: clamp(194px, 52vw, 218px);
+  }
+  
+  .email-card-info {
+    margin-top: 0.7rem;
+    padding: 0 0.15rem;
+  }
+  
+  .email-card-title {
+    font-size: 0.86rem;
+  }
+  
+  .email-card-label {
+    font-size: 0.62rem;
+    line-height: 1.25;
+  }
+}
